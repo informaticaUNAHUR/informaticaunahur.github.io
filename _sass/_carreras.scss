@@ -1,16 +1,6 @@
 // Listado de carreras (carreras.html)
 
 .carreras-listado {
-  // Hero: misma franja que el detalle (.cr-hero) + formas decorativas
-  .cl-hero {
-    background-color: #f6fbf4;
-    border-bottom: 1px solid #e3ece2;
-  }
-
-  .cl-titulo-acento {
-    color: #3c932f;
-  }
-
   // Badge "Vigentes desde…" (igual a .cr-badge del detalle)
   .cl-badge {
     background-color: #eaf7e8;

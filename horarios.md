@@ -6,15 +6,18 @@ permalink: /horarios/
 
 {% assign h = site.data.horarios %}
 
-<div class="horarios-pagina py-5 px-3 px-md-5">
-  <div class="container-fluid">
+<div class="horarios-pagina">
 
-  <!-- Hero -->
-  <div class="section-heading mb-5">
-    <p class="hr-eyebrow text-uppercase mb-2">{{ page.title }}</p>
-    <h1 class="fw-bold mb-0">{{ h.titulo }}</h1>
-    <div class="line-dec mt-4"></div>
+  <!-- Hero (cabecera común: _sass/_page-hero.scss) -->
+  <div class="page-hero px-3 px-md-5">
+    <div class="container-fluid">
+      <h1 class="page-hero__titulo">{{ h.titulo }}</h1>
+      <div class="page-hero__linea"></div>
+    </div>
   </div>
+
+  <div class="py-5 px-3 px-md-5">
+  <div class="container-fluid">
 
   <!-- Fechas importantes -->
   {% assign cuatrimestres = "cuatrimestre_1,cuatrimestre_2" | split: "," %}
@@ -111,4 +114,5 @@ permalink: /horarios/
   </aside>
 
   </div>
+</div>
 </div>
