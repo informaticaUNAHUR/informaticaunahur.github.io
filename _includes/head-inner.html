@@ -14,6 +14,9 @@
   <link rel="shortcut icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
   <link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
 
+  <!-- Design tokens (fuente única de color/tipografía/UI) -->
+  <link rel="stylesheet" href="{{ '/assets/css/site-tokens.css' | relative_url }}">
+
   <!-- CSS páginas interiores (cargado primero para que Bootstrap/templatemo lo pisen) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/the-grid-flexbox@2.0.1/css/the-grid.min.css">
   <link href="https://cdn.rawgit.com/michalsnik/aos/2.1.1/dist/aos.css" rel="stylesheet">
@@ -29,7 +32,6 @@
   {% if page.carousel %}
   <link rel="stylesheet" href="{{ '/assets/css/owl.css' | relative_url }}">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/site-header.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site-contacto.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site-creditos.css' | relative_url }}">
 

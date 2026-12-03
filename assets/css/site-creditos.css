@@ -1,14 +1,14 @@
 /* Créditos - rediseño mock */
 .site-creditos {
-  --cr-accent: #22c55e;
-  --cr-accent-dark: #16a34a;
-  --cr-accent-soft: #eafaf1;
-  --cr-accent-soft-2: #dcfce7;
-  --cr-navy: #0a1b54;
-  --cr-text: #4b5563;
-  --cr-muted: #6b7280;
-  --cr-border: #e5e7eb;
-  --cr-bg: #ffffff;
+  --cr-accent: var(--brand-primary, #3c932f);
+  --cr-accent-dark: var(--brand-primary-dark, #3c932f);
+  --cr-accent-soft: var(--brand-primary-soft, #eaf7e8);
+  --cr-accent-soft-2: var(--brand-primary-soft, #eaf7e8);
+  --cr-navy: var(--brand-ink-deep, #0a1b54);
+  --cr-text: var(--text-muted, #5b5c5e);
+  --cr-muted: var(--text-muted, #5b5c5e);
+  --cr-border: var(--border, #e3ece2);
+  --cr-bg: var(--bg, #ffffff);
   padding: 64px 0 80px;
   background: var(--cr-bg);
   color: var(--cr-text);
@@ -280,7 +280,7 @@
 .site-creditos__divider {
   width: 100%;
   height: 2px;
-  background: rgba(34,197,94,.35);
+  background: rgba(60,147,47,.35);
   border: 0;
   margin: 0 0 28px;
 }
@@ -492,7 +492,7 @@
   letter-spacing: 0.4px;
   padding: 16px 18px;
   text-align: left;
-  border-bottom: 2px solid rgba(34, 197, 94, 0.25);
+  border-bottom: 2px solid rgba(60, 147, 47, 0.25);
   white-space: nowrap;
 }
 

@@ -6,29 +6,29 @@
     font-size: .8rem;
     font-weight: 700;
     letter-spacing: .25em;
-    color: #2a7a74;
+    color: #3c932f;
   }
 
   // Línea al lado de los títulos de sección (igual que .cl-linea de Carreras)
   .hr-linea {
     height: 2px;
-    background-color: #4db6ad;
+    background-color: #3c932f;
     opacity: .4;
   }
 
   // Tarjetas de fechas por cuatrimestre
   .hr-card-fechas {
-    border: 1.5px solid #4db6ad;
-    box-shadow: 0 2px 10px rgba(77, 182, 173, .12);
+    border: 1.5px solid #3c932f;
+    box-shadow: 0 2px 10px rgba(60, 147, 47, .12);
   }
 
   .hr-cuatri {
     font-size: 1.1rem;
-    color: #1a6b66;
+    color: #3c932f;
   }
 
   .hr-fila {
-    border-bottom: 1px solid #e8f5f4;
+    border-bottom: 1px solid #eaf7e8;
 
     &:last-child {
       border-bottom: 0;
@@ -53,21 +53,21 @@
   }
 
   .hr-btn-sheets {
-    background-color: #4db6ad;
-    border-color: #4db6ad;
+    background-color: #3c932f;
+    border-color: #3c932f;
     color: #fff;
 
     &:hover,
     &:focus {
-      background-color: #3a9d95;
-      border-color: #3a9d95;
+      background-color: #3c932f;
+      border-color: #3c932f;
       color: #fff;
     }
   }
 
   .hr-planilla {
-    border: 1.5px solid #4db6ad;
-    box-shadow: 0 2px 10px rgba(77, 182, 173, .12);
+    border: 1.5px solid #3c932f;
+    box-shadow: 0 2px 10px rgba(60, 147, 47, .12);
   }
 
   .hr-iframe {
@@ -80,15 +80,15 @@
 
   // Caja "Calendario académico" (mismo ancho que la planilla)
   .hr-aviso {
-    background-color: #e8f5f4;
-    border: 1px solid rgba(77, 182, 173, .45);
+    background-color: #eaf7e8;
+    border: 1px solid rgba(60, 147, 47, .45);
 
     p {
       color: #444;
     }
 
     a {
-      color: #1a6b66;
+      color: #3c932f;
       font-weight: 600;
       text-decoration: underline !important;
     }
@@ -97,25 +97,25 @@
   .hr-aviso-icono {
     width: 2.2rem;
     height: 2.2rem;
-    background-color: #1a6b66;
+    background-color: #3c932f;
     color: #fff;
   }
 
   .hr-aviso-titulo {
     font-size: 1rem;
-    color: #1a6b66;
+    color: #3c932f;
   }
 
   // Foco visible con teclado
   .hr-btn-sheets:focus-visible {
-    outline: 3px solid #1a6b66;
+    outline: 3px solid #3c932f;
     outline-offset: 3px;
     box-shadow: none;
   }
 
   .hr-nota a:focus-visible,
   .hr-aviso a:focus-visible {
-    outline: 2px solid #1a6b66;
+    outline: 2px solid #3c932f;
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -147,7 +147,7 @@
     color: #555;
 
     a {
-      color: #1a6b66;
+      color: #3c932f;
       text-decoration: underline !important;
     }
   }

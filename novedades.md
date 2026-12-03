@@ -10,10 +10,10 @@ permalink: /novedades/
 {%- capture icon_cal -%}<svg class="me-1" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>{%- endcapture -%}
 <style>
   .novedades-page {
-    --nv-accent: #4db6ad;
-    --nv-accent-dark: #3a9d95;
-    --nv-ink: #1a1a2e;
-    --nv-text: #2d3436;
+    --nv-accent: var(--brand-primary, #3c932f);
+    --nv-accent-dark: var(--brand-primary-dark, #3c932f);
+    --nv-ink: var(--brand-ink, #172b4d);
+    --nv-text: var(--text, #2d3436);
   }
   .novedades-page .nv-badge {
     background: linear-gradient(135deg, var(--nv-accent) 0%, var(--nv-accent-dark) 100%);
@@ -35,17 +35,17 @@ permalink: /novedades/
   .novedades-page .pagination .page-link {
     color: var(--nv-accent-dark);
     background-color: #fff;
-    border-color: rgba(77,182,173,0.45);
+    border-color: rgba(60,147,47,0.45);
   }
   .novedades-page .pagination .page-link:hover {
-    color: #2f8d85;
-    background-color: rgba(77,182,173,0.12);
+    color: #3c932f;
+    background-color: rgba(60,147,47,0.12);
     border-color: var(--nv-accent);
   }
   .novedades-page .pagination .page-link:focus {
     color: var(--nv-accent-dark);
-    background-color: rgba(77,182,173,0.12);
-    box-shadow: 0 0 0 .25rem rgba(77,182,173,0.25);
+    background-color: rgba(60,147,47,0.12);
+    box-shadow: 0 0 0 .25rem rgba(60,147,47,0.25);
   }
   .novedades-page .pagination .page-item.active .page-link {
     color: #fff;
@@ -55,7 +55,7 @@ permalink: /novedades/
   .novedades-page .pagination .page-item.disabled .page-link {
     color: #9aa3a8;
     background-color: #fff;
-    border-color: rgba(77,182,173,0.2);
+    border-color: rgba(60,147,47,0.2);
   }
   .novedades-page .nv-page-summary { display: none; }
   .novedades-page .nv-page-summary .page-link { white-space: nowrap; }
@@ -68,14 +68,14 @@ permalink: /novedades/
 {%- assign novedades = site.novedades | sort: "date" | reverse -%}
 <div class="novedades-page container-fluid py-5 px-3 px-md-5">
 <div class="row"><div class="col-12">
-<div class="d-flex align-items-center justify-content-between p-4 p-md-5 mb-5" style="background:rgba(77,182,173,0.12); border-radius:16px;">
+<div class="d-flex align-items-center justify-content-between p-4 p-md-5 mb-5" style="background:rgba(60,147,47,0.12); border-radius:16px;">
 <div class="flex-grow-1">
-<span class="small fw-bold text-uppercase" style="color:#4db6ad; letter-spacing:1.5px;">Actualidad</span>
-<h1 class="fw-bolder mt-2 mb-0" style="color:#1a1a2e;">Novedades UNAHUR</h1>
+<span class="small fw-bold text-uppercase" style="color:#3c932f; letter-spacing:1.5px;">Actualidad</span>
+<h1 class="fw-bolder mt-2 mb-0" style="color:#172b4d;">Novedades UNAHUR</h1>
 <div class="line-dec my-3"></div>
 <p class="text-secondary mb-0">Enterate de las últimas noticias, eventos, inscripciones y todo lo que pasa en la comunidad de informática.</p>
 </div>
-<svg class="d-none d-md-block flex-shrink-0 ms-4" width="200" height="140" viewBox="0 0 200 140" fill="none" aria-hidden="true"><circle cx="100" cy="70" r="62" fill="#4db6ad" opacity=".18"/><path d="M62 56l60-28v84L62 84z" fill="#4db6ad"/><rect x="38" y="52" width="30" height="36" rx="6" fill="#3a9f96"/><path d="M72 88l8 28a5 5 0 0 0 5 4h8a4 4 0 0 0 4-5l-6-26z" fill="#3a9f96"/><path d="M140 46l16-8M142 70h20M140 94l16 8" stroke="#4db6ad" stroke-width="5" stroke-linecap="round"/></svg>
+<svg class="d-none d-md-block flex-shrink-0 ms-4" width="200" height="140" viewBox="0 0 200 140" fill="none" aria-hidden="true"><circle cx="100" cy="70" r="62" fill="#3c932f" opacity=".18"/><path d="M62 56l60-28v84L62 84z" fill="#3c932f"/><rect x="38" y="52" width="30" height="36" rx="6" fill="#3c932f"/><path d="M72 88l8 28a5 5 0 0 0 5 4h8a4 4 0 0 0 4-5l-6-26z" fill="#3c932f"/><path d="M140 46l16-8M142 70h20M140 94l16 8" stroke="#3c932f" stroke-width="5" stroke-linecap="round"/></svg>
 </div>
 {%- if novedades.size > 0 -%}
 {%- assign destacada = novedades.first -%}
@@ -85,7 +85,7 @@ permalink: /novedades/
 {%- if destacada.imagen -%}
 <a href="{{ destacada.url | relative_url }}"><img src="{{ destacada.imagen | relative_url }}" alt="{{ destacada.title }}" class="w-100 d-block rounded-3" style="height:320px; object-fit:cover;"></a>
 {%- else -%}
-<a href="{{ destacada.url | relative_url }}" class="d-flex align-items-center justify-content-center rounded-3" style="height:320px; background:rgba(77,182,173,0.12);"><span class="d-flex align-items-center justify-content-center rounded-circle text-white" style="width:80px; height:80px; background:#4db6ad;">{{ icon_default }}</span></a>
+<a href="{{ destacada.url | relative_url }}" class="d-flex align-items-center justify-content-center rounded-3" style="height:320px; background:rgba(60,147,47,0.12);"><span class="d-flex align-items-center justify-content-center rounded-circle text-white" style="width:80px; height:80px; background:#3c932f;">{{ icon_default }}</span></a>
 {%- endif -%}
 </div>
 <div class="col-lg-5 pe-lg-4">
@@ -95,7 +95,7 @@ permalink: /novedades/
 {%- endif -%}
 <span class="small text-muted d-inline-flex align-items-center">{{ icon_cal }}{{ destacada.date | date: "%d/%m/%Y" }}</span>
 </div>
-<h2 class="h3 fw-bolder mt-3 mb-3"><a href="{{ destacada.url | relative_url }}" class="text-decoration-none" style="color:#1a1a2e;">{{ destacada.title }}</a></h2>
+<h2 class="h3 fw-bolder mt-3 mb-3"><a href="{{ destacada.url | relative_url }}" class="text-decoration-none" style="color:#172b4d;">{{ destacada.title }}</a></h2>
 <p class="nv-excerpt">{{ destacada.descripcion | default: destacada.excerpt | strip_html | strip | truncate: 220 }}</p>
 <a href="{{ destacada.url | relative_url }}" class="nv-link text-decoration-none d-block text-end mt-3">Leer más →</a>
 </div>
@@ -109,7 +109,7 @@ permalink: /novedades/
 {%- if novedad.imagen -%}
 <a href="{{ novedad.url | relative_url }}"><img src="{{ novedad.imagen | relative_url }}" alt="{{ novedad.title }}" class="w-100 d-block rounded-3" style="height:150px; object-fit:cover;"></a>
 {%- else -%}
-<a href="{{ novedad.url | relative_url }}" class="d-flex align-items-center justify-content-center rounded-3" style="height:150px; background:rgba(77,182,173,0.12);"><span class="d-flex align-items-center justify-content-center rounded-circle text-white" style="width:56px; height:56px; background:#4db6ad;">
+<a href="{{ novedad.url | relative_url }}" class="d-flex align-items-center justify-content-center rounded-3" style="height:150px; background:rgba(60,147,47,0.12);"><span class="d-flex align-items-center justify-content-center rounded-circle text-white" style="width:56px; height:56px; background:#3c932f;">
 {%- if cat contains "inscrip" -%}{{ icon_cap }}{%- elsif cat contains "plan" -%}{{ icon_book }}{%- elsif cat contains "carrera" -%}{{ icon_swap }}{%- else -%}{{ icon_default }}{%- endif -%}
 </span></a>
 {%- endif -%}
@@ -118,7 +118,7 @@ permalink: /novedades/
 <span class="badge rounded-pill px-3 py-2 text-uppercase fw-semibold text-white nv-badge align-self-start">{{ novedad.categoria }}</span>
 {%- endif -%}
 <span class="small text-muted d-inline-flex align-items-center mt-2">{{ icon_cal }}{{ novedad.date | date: "%d/%m/%Y" }}</span>
-<h5 class="fs-6 fw-bold mt-2 mb-2"><a href="{{ novedad.url | relative_url }}" class="text-decoration-none" style="color:#1a1a2e;">{{ novedad.title }}</a></h5>
+<h5 class="fs-6 fw-bold mt-2 mb-2"><a href="{{ novedad.url | relative_url }}" class="text-decoration-none" style="color:#172b4d;">{{ novedad.title }}</a></h5>
 <p class="nv-excerpt flex-grow-1">{{ novedad.descripcion | default: novedad.excerpt | strip_html | strip | truncate: 100 }}</p>
 <a href="{{ novedad.url | relative_url }}" class="nv-link text-decoration-none mt-auto pt-2 align-self-end">Leer más →</a>
 </div>

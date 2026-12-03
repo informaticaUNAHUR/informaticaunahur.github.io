@@ -200,8 +200,8 @@ layout: default
 <script>
   let filtroActual = { plan: "todos", carrera: "todas" };
 
-  let ACTIVO = { bg: "#1a6b66", color: "#fff", border: "1px solid #1a6b66" };
-  let INACTIVO = { bg: "#fff", color: "#1a6b66", border: "1px solid #4db6ad" };
+  let ACTIVO = { bg: "#3c932f", color: "#fff", border: "1px solid #3c932f" };
+  let INACTIVO = { bg: "#fff", color: "#3c932f", border: "1px solid #3c932f" };
 
   function setEstado(btn, activo) {
     var s = activo ? ACTIVO : INACTIVO;
@@ -270,7 +270,7 @@ layout: default
     let btn = document.getElementById("btn-toggle-filtros");
     let abierto = panel.style.display !== "none";
     panel.style.display = abierto ? "none" : "";
-    btn.style.background = abierto ? "#fff" : "#e8f5f4";
+    btn.style.background = abierto ? "#fff" : "#eaf7e8";
     btn.setAttribute("aria-expanded", abierto ? "false" : "true");
   }
 

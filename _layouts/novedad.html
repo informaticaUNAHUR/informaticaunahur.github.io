@@ -4,11 +4,11 @@ layout: default
 
 <style>
   .novedad {
-    --nv-accent: #4db6ad;
-    --nv-accent-dark: #3a9d95;
-    --nv-accent-soft: #f0fafa;
-    --nv-ink: #1a1a2e;
-    --nv-text: #2d3436;
+    --nv-accent: var(--brand-primary, #3c932f);
+    --nv-accent-dark: var(--brand-primary-dark, #3c932f);
+    --nv-accent-soft: var(--brand-primary-soft, #eaf7e8);
+    --nv-ink: var(--brand-ink, #172b4d);
+    --nv-text: var(--text, #2d3436);
   }
 
   .novedad .breadcrumb-item + .breadcrumb-item::before { color: #adb5bd; }
@@ -70,7 +70,7 @@ layout: default
     }
     .novedad .nv-footer-wrap .nv-btn-back {
       pointer-events: auto;
-      box-shadow: 0 4px 12px rgba(77, 182, 173, 0.25);
+      box-shadow: 0 4px 12px rgba(60, 147, 47, 0.25);
     }
   }
 
@@ -115,7 +115,7 @@ layout: default
   .content-post pre { overflow-x: auto; padding: 1rem; background: #f8f9fa; border-radius: .5rem; }
   .content-post blockquote {
     border-left: 4px solid var(--nv-accent);
-    background: #f8fdfc;
+    background: #f6fbf4;
     padding: 1.25rem 1.75rem;
     margin: 2rem 0;
     border-radius: 0 .5rem .5rem 0;

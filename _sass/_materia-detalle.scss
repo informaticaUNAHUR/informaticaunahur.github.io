@@ -1,7 +1,7 @@
 .materia-detalle {
-  --md-accent: #4db6ad;
-  --md-accent-dark: #1a6b66;
-  --md-surface: #e8f5f4;
+  --md-accent: var(--brand-primary, #3c932f);
+  --md-accent-dark: var(--brand-primary-deep, #3c932f);
+  --md-surface: var(--brand-primary-soft, #eaf7e8);
 
   .md-hero {
     padding: 1.5rem 0 1.25rem;
@@ -74,8 +74,8 @@
   }
 
   .md-facts {
-    background-color: #f8fbfb;
-    border: 1px solid #dceeed !important;
+    background-color: #f6fbf4;
+    border: 1px solid #dcefd8 !important;
     border-radius: 0.75rem;
   }
 
@@ -102,13 +102,13 @@
   }
 
   .md-program-link:hover {
-    border-color: #124f4b;
-    background-color: #124f4b;
+    border-color: #3c932f;
+    background-color: #3c932f;
     color: #fff !important;
   }
 
   .md-content {
-    border: 1px solid #e3eceb !important;
+    border: 1px solid #e3ece2 !important;
     border-radius: 0.75rem;
     background-color: #fff;
     color: #35434a;
@@ -160,7 +160,7 @@
   }
 
   .md-content a:hover {
-    color: #124f4b;
+    color: #3c932f;
   }
 
   .md-content img,
@@ -180,7 +180,7 @@
     margin: 1.25rem 0;
     padding: 0.75rem 1rem;
     border-left: 4px solid var(--md-accent);
-    background-color: #f8fbfb;
+    background-color: #f6fbf4;
   }
 
   @media (max-width: 575.98px) {
@@ -228,7 +228,7 @@
 
   .md-badge-link:focus-visible,
   .md-program-link:focus-visible {
-    box-shadow: 0 0 0 0.2rem rgba(26, 107, 102, 0.25);
+    box-shadow: 0 0 0 0.2rem rgba(60, 147, 47, 0.25);
   }
 
   @media (prefers-reduced-motion: reduce) {

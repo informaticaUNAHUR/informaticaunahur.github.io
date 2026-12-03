@@ -1,5 +1,5 @@
 .site-footer {
-  --sf-navy: #06273e;
+  --sf-navy: var(--brand-navy, #06273e);
   --sf-actions-width: 157px;
   --sf-gradient: linear-gradient(
     90deg,
@@ -13,7 +13,7 @@
 
   background: var(--sf-navy);
   color: #fff;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-base, "Poppins", sans-serif);
 }
 
 .site-footer .container-fluid {

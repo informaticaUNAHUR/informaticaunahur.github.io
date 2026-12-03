@@ -214,12 +214,12 @@ body {
 }
 
 ::selection {
-  background: #4db6ad;
+  background: #3c932f;
   color: #fff !important;
 }
 
 ::-moz-selection {
-  background: #4db6ad;
+  background: #3c932f;
   color: #fff !important;
 }
 
@@ -252,13 +252,13 @@ body {
 .section-heading h6 {
   font-size: 15px;
   font-weight: 700;
-  color: #4db6ad;
+  color: #3c932f;
   text-transform: uppercase;
   margin-bottom: 15px;
 }
 
 .section-heading h4 {
-  color: #2a2a2a;
+  color: #172b4d;
   font-size: 35px;
   font-weight: 700;
   text-transform: capitalize;
@@ -267,13 +267,13 @@ body {
 
 .section-heading h4 em {
   font-style: normal;
-  color: #4db6ad;
+  color: #3c932f;
 }
 
 .section-heading .line-dec {
   width: 50px;
   height: 2px;
-  background-color: #4db6ad;
+  background-color: #3c932f;
 }
 
 .border-first-button a {
@@ -295,8 +295,8 @@ body {
 .border-first-button-c a {
   display: inline-block !important;
   padding: 10px 20px !important;
-  color: #4db6ad !important;
-  border: 1px solid #4db6ad !important;
+  color: #3c932f !important;
+  border: 1px solid #3c932f !important;
   border-radius: 23px;
   font-weight: 500 !important;
   letter-spacing: 0.3px !important;
@@ -305,7 +305,7 @@ body {
 }
 
 .border-first-button-c a:hover {
-  background-color: #4db6ad;
+  background-color: #3c932f;
   color: #fff !important;
 }
 
@@ -336,7 +336,7 @@ header
 }
 
 .pre-header ul.info li a:hover {
-  color: #4db6ad;
+  color: #3c932f;
 }
 
 .pre-header ul.info li a i {
@@ -366,7 +366,7 @@ header
 }
 
 .pre-header ul.social-media li a:hover {
-  background-color: #4db6ad;
+  background-color: #3c932f;
 }
 
 .background-header {
@@ -385,7 +385,7 @@ header
 }
 
 .background-header .main-nav .nav li:hover a {
-  color: #4db6ad;
+  color: #3c932f;
 }
 
 .background-header .nav li a.active {
@@ -397,7 +397,7 @@ header
   position: absolute;
   width: 100%;
   height: 1px;
-  background-color: #4db6ad;
+  background-color: #3c932f;
   content: "";
   left: 50%;
   bottom: -20px;
@@ -499,12 +499,12 @@ header
 
 .header-area .main-nav .nav li:hover a,
 .header-area .main-nav .nav li a.active {
-  color: #4db6ad !important;
+  color: #3c932f !important;
 }
 
 .background-header .main-nav .nav li:hover a,
 .background-header .main-nav .nav li a.active {
-  color: #4db6ad !important;
+  color: #3c932f !important;
   opacity: 1;
 }
 
@@ -569,7 +569,7 @@ header
 
 .header-area .main-nav .nav li.submenu ul li a:hover {
   background: #fff;
-  color: #4db6ad !important;
+  color: #3c932f !important;
   padding-left: 25px;
 }
 
@@ -709,7 +709,7 @@ header
 }
 
 .header-area.header-sticky .nav li a.active {
-  color: #4db6ad;
+  color: #3c932f;
 }
 
 @media (max-width: 1200px) {
@@ -748,7 +748,7 @@ header
   }
   .header-area.header-sticky .nav li a:hover,
   .header-area.header-sticky .nav li a.active {
-    color: #4db6ad !important;
+    color: #3c932f !important;
     opacity: 1;
   }
   .header-area.header-sticky .nav li.search-icon a {
@@ -810,7 +810,7 @@ header
   }
   .header-area .main-nav .nav li a:hover {
     background: #eee !important;
-    color: #4db6ad !important;
+    color: #3c932f !important;
   }
   .header-area .main-nav .nav li.submenu ul {
     position: relative;
@@ -925,7 +925,7 @@ preloader
   height: 16px;
   top: 12px;
   left: 15px;
-  background: #4db6ad;
+  background: #3c932f;
   border-radius: 50%;
   -webkit-transform: translateX(0);
   transform: translateX(0);
@@ -948,7 +948,7 @@ preloader
   width: 16px;
   height: 16px;
   margin-left: 16px;
-  background: #4db6ad;
+  background: #3c932f;
   border-radius: 50%;
 }
 
@@ -999,7 +999,7 @@ Banner Style
   text-transform: capitalize;
   font-size: 20px;
   font-weight: 700;
-  color: #4db6ad;
+  color: #3c932f;
   margin-bottom: 15px;
   text-transform: uppercase;
 }
@@ -1099,7 +1099,7 @@ About Style
 }
 
 .first-skill-item .progress .progress-bar {
-  border-color: #4db6ad;
+  border-color: #3c932f;
 }
 
 .second-skill-item .progress .progress-bar {
@@ -1438,7 +1438,7 @@ Services Style
 .services .left-text h4 {
   font-size: 20px;
   font-weight: 700;
-  color: #4db6ad !important;
+  color: #3c932f !important;
 }
 
 .services .left-text p {
@@ -1522,7 +1522,7 @@ Free Quote
   outline: none;
   border: none;
   margin-left: 30px;
-  background-color: #4db6ad;
+  background-color: #3c932f;
   font-size: 15px;
   color: #fff;
 }
@@ -1592,7 +1592,7 @@ Portfolio
 
 .portfolio-item:hover .down-content h4,
 .portfolio-item:hover .down-content span {
-  color: #4db6ad;
+  color: #3c932f;
 }
 
 .portfolio-item .thumb img {
@@ -1650,7 +1650,7 @@ Portfolio
 
 .our-portfolio .owl-nav span:hover {
   color: #fff;
-  background-color: #4db6ad;
+  background-color: #3c932f;
 }
 
 /* 
@@ -1713,7 +1713,7 @@ Blog
   font-size: 15px;
   color: #fff;
   padding: 8px 12px;
-  background-color: #4db6ad;
+  background-color: #3c932f;
   border-radius: 18px;
   display: inline-block;
 }
@@ -1786,7 +1786,7 @@ Blog
   font-size: 15px;
   color: #fff;
   padding: 8px 12px;
-  background-color: #4db6ad;
+  background-color: #3c932f;
   border-radius: 18px;
   display: inline-block;
 }
@@ -1905,7 +1905,7 @@ form#contact #map iframe {
 }
 
 .fill-form .icon:hover a {
-  color: #4db6ad;
+  color: #3c932f;
 }
 
 form#contact input {
@@ -1953,20 +1953,20 @@ form#contact button {
   background-color: #fff;
   font-size: 15px;
   font-weight: 400;
-  color: #4db6ad;
+  color: #3c932f;
   margin-top: 30px;
   width: 100%;
   text-transform: capitalize;
   padding: 12px 25px;
   border-radius: 23px;
   letter-spacing: 0.25px;
-  border: 1px solid #4db6ad;
+  border: 1px solid #3c932f;
   transition: all 0.3s;
   outline: none;
 }
 
 form#contact button:hover {
-  background-color: #4db6ad !important;
+  background-color: #3c932f !important;
   color: #fff !important;
 }
 

@@ -18,16 +18,21 @@ html {
 }
 
 body {
-  color: #515151;
-  background-color: #fff;
+  color: var(--text, #2d3436);
+  background-color: var(--bg, #fff);
   -webkit-text-size-adjust: 100%;
   -ms-text-size-adjust: 100%;
 }
 
 a {
-  color: #1a191b;
+  color: var(--brand-ink, #172b4d);
   text-decoration: none;
   transition: 0.3s;
+}
+
+a:hover,
+a:focus {
+  color: var(--brand-primary, #3c932f);
 }
 
 h1,
@@ -39,8 +44,8 @@ h6 {
   margin-top: 0;
   margin-bottom: 0.5rem;
   font-weight: 600;
-  line-height: 1.1;
-  color: #1a191b;
+  line-height: var(--lh-heading, 1.1);
+  color: var(--brand-ink, #172b4d);
   letter-spacing: -0.025rem;
 }
 
