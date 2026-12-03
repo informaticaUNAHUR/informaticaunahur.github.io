@@ -498,10 +498,11 @@ a.site-contacto__item-value:focus {
   }
 
   .site-contacto__acc-btn {
-    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 12px;
   }
 
   .site-contacto__acc-titulo {
-    flex-basis: calc(100% - 50px);
+    font-size: 0.95rem;
   }
 }
