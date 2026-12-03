@@ -9,8 +9,8 @@ layout: default
     <div class="row g-4 align-items-start{% if page.pdf %} mb-4{% endif %}">
       <div class="col-12{% if page.tabla_datos.filas %} col-lg-6{% endif %}">
         <div class="section-heading">
-          <a href="{{ '/carreras/' | relative_url }}" class="cr-volver d-inline-flex align-items-center gap-2 mb-4 fw-semibold">
-            <i class="fa fa-arrow-left" aria-hidden="true"></i> Volver a Carreras
+          <a href="{{ '/carreras/' | relative_url }}" class="btn-secundario mb-4">
+            <span aria-hidden="true">←</span> Volver a Carreras
           </a>
 
           {% if page.vigente or page.anterior or page.proxima %}
@@ -85,7 +85,7 @@ layout: default
           href="{{ page.pdf | relative_url }}"
           target="_blank"
           rel="noopener noreferrer"
-          class="cr-btn-pdf btn rounded-3 d-inline-flex align-items-center gap-2 px-4 py-2 fw-semibold">
+          class="btn-primario">
           <i class="fa fa-file-pdf-o" aria-hidden="true"></i>
           Descargar plan de estudios en PDF
         </a>

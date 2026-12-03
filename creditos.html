@@ -56,7 +56,7 @@ permalink: /creditos/
                 {% assign planilla_url = planilla_url | relative_url %}
               {% endif %}
             {% endunless %}
-            <a class="site-creditos__btn site-creditos__btn--solid site-creditos__btn--block" href="{{ planilla_url }}"{% if credits.planilla.externo %} target="_blank" rel="noopener noreferrer"{% endif %}>
+            <a class="site-creditos__btn site-creditos__btn--block btn-primario" href="{{ planilla_url }}"{% if credits.planilla.externo %} target="_blank" rel="noopener noreferrer"{% endif %}>
               Abrir catálogo <span aria-hidden="true">↗</span>
             </a>
           {% endif %}
@@ -128,11 +128,11 @@ permalink: /creditos/
                 {% assign anterior_url = anterior_url | relative_url %}
               {% endif %}
             {% endunless %}
-            <a class="site-creditos__btn site-creditos__btn--ghost" href="{{ anterior_url }}"{% if anterior.externo %} target="_blank" rel="noopener noreferrer"{% endif %}>
+            <a class="site-creditos__btn btn-secundario" href="{{ anterior_url }}"{% if anterior.externo %} target="_blank" rel="noopener noreferrer"{% endif %}>
               {{ anterior.texto | default: "Sistema de créditos anterior" }} <span aria-hidden="true">→</span>
             </a>
           {% else %}
-            <a class="site-creditos__btn site-creditos__btn--ghost" href="{{ '/catalogo-creditos/' | relative_url }}">Sistema de créditos anterior <span aria-hidden="true">→</span></a>
+            <a class="site-creditos__btn btn-secundario" href="{{ '/catalogo-creditos/' | relative_url }}">Sistema de créditos anterior <span aria-hidden="true">→</span></a>
           {% endif %}
         </div>
       </article>

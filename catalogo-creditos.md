@@ -8,7 +8,7 @@ permalink: /catalogo-creditos/
   <div class="site-creditos__container">
 
     <div class="site-creditos__catalog-top">
-      <a href="{{ '/creditos/' | relative_url }}" class="site-creditos__btn site-creditos__btn--ghost site-creditos__btn--sm">
+      <a href="{{ '/creditos/' | relative_url }}" class="site-creditos__btn btn-secundario">
         <span aria-hidden="true">←</span> Volver a Créditos
       </a>
     </div>
@@ -23,7 +23,7 @@ permalink: /catalogo-creditos/
     </div>
 
     <div class="site-creditos__catalog-actions">
-      <a href="{{ '/assets/pdf/creditos/202206-catalogo-creditos-tecnicaturas-informatica.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" class="site-creditos__btn site-creditos__btn--solid">
+      <a href="{{ '/assets/pdf/creditos/202206-catalogo-creditos-tecnicaturas-informatica.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" class="site-creditos__btn btn-primario">
         <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Descargar catálogo en PDF
       </a>
     </div>

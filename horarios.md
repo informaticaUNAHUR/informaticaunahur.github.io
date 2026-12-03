@@ -66,7 +66,7 @@ permalink: /horarios/
       <div class="hr-linea flex-grow-1 d-none d-lg-block"></div>
       {% if h.sheets_direct_url %}
       <a href="{{ h.sheets_direct_url }}" target="_blank" rel="noopener noreferrer"
-         class="hr-btn-sheets btn rounded-3 d-none d-lg-inline-flex align-items-center gap-2 px-4 py-2 fw-bold flex-shrink-0">
+         class="btn-primario d-none d-lg-inline-flex flex-shrink-0">
         <i class="fa fa-external-link" aria-hidden="true"></i>
         Abrir en Google Sheets
       </a>
@@ -88,7 +88,7 @@ permalink: /horarios/
     {% if h.sheets_direct_url %}
     <!-- En mobile el botón va debajo, a todo el ancho -->
     <a href="{{ h.sheets_direct_url }}" target="_blank" rel="noopener noreferrer"
-       class="hr-btn-sheets btn rounded-3 d-flex d-lg-none justify-content-center align-items-center gap-2 py-2 fw-bold mt-3">
+       class="btn-primario d-flex d-lg-none mt-3">
       <i class="fa fa-external-link" aria-hidden="true"></i>
       Abrir en Google Sheets
     </a>

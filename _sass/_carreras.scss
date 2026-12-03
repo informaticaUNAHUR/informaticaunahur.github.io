@@ -72,26 +72,6 @@
     margin-bottom: .1rem;
   }
 
-  // Mismo estilo que .cr-btn-pdf del detalle
-  .cl-btn-ver {
-    font-size: .85rem;
-    background-color: #3c932f;
-    border-color: #3c932f;
-    color: #fff;
-
-    &:hover,
-    &:focus {
-      background-color: #3c932f;
-      border-color: #3c932f;
-      color: #fff;
-    }
-
-    // Respuesta al click: se hunde 1px
-    &:active {
-      transform: translateY(1px);
-    }
-  }
-
   // Cards de carreras anteriores (horizontales, más discretas)
   .cl-card-anterior {
     background-color: #fff;
@@ -206,8 +186,7 @@
     }
 
     .cl-card-vigente:hover,
-    .cl-card-anterior:hover .cl-chevron,
-    .cl-btn-ver:active {
+    .cl-card-anterior:hover .cl-chevron {
       transform: none;
     }
   }

@@ -7,7 +7,7 @@ layout: default
 
 
 <div class="size margin" style="margin-bottom: 16px; margin-top: 26px;">
-  <a href="{{ site.baseurl }}/materias/" style="display:inline-flex; align-items:center; gap:6px; padding:8px 18px; background:#eaf7e8; border:1px solid #3c932f; color:#3c932f; border-radius:6px; text-decoration:none; font-size:0.875rem; font-weight:600;">
+  <a href="{{ site.baseurl }}/materias/" class="btn-secundario">
     ← Todas las materias
   </a>
 </div>
@@ -94,7 +94,7 @@ layout: default
                 {% assign pdf_url = pdf_url | relative_url %}
               {% endunless %}
               <div class="col-12 col-sm-6 col-lg-3 d-flex justify-content-center justify-content-lg-end ms-lg-auto">
-                <a class="btn md-program-link d-inline-flex align-items-center gap-2" href="{{ pdf_url }}" target="_blank" rel="noopener noreferrer">
+                <a class="btn-primario" href="{{ pdf_url }}" target="_blank" rel="noopener noreferrer">
                   <i class="fa fa-file-pdf-o" aria-hidden="true"></i>
                   Programa completo
                   <span class="visually-hidden"> (PDF, se abre en una pestaña nueva)</span>

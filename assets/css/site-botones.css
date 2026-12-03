@@ -1,0 +1,97 @@
+/*
+  Botones del sitio: dos estilos para todas las acciones.
+  - .btn-primario: verde lleno (acción principal)
+  - .btn-secundario: borde verde, fondo blanco (acción secundaria)
+  Rectangulares con --radius-sm (8px). Solo filtros y chips van redondos.
+  Se carga después de Bootstrap y del tema para que estas reglas manden.
+*/
+
+.btn-primario,
+.btn-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--brand-primary, #3c932f);
+  border-radius: var(--radius-sm, 8px);
+  font-family: var(--font-base, "Poppins", sans-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color var(--transition-base, 0.2s ease),
+    color var(--transition-base, 0.2s ease),
+    box-shadow var(--transition-base, 0.2s ease),
+    transform var(--transition-base, 0.2s ease);
+}
+
+/* Principal */
+.btn-primario {
+  background-color: var(--brand-primary, #3c932f);
+  color: #fff !important;
+}
+
+.btn-primario:hover,
+.btn-primario:focus {
+  background-color: var(--brand-primary, #3c932f);
+  border-color: var(--brand-primary, #3c932f);
+  color: #fff !important;
+}
+
+/* Secundario */
+.btn-secundario {
+  background-color: #fff;
+  color: var(--brand-primary, #3c932f) !important;
+}
+
+.btn-secundario:hover,
+.btn-secundario:focus-visible {
+  background-color: var(--brand-primary, #3c932f);
+  border-color: var(--brand-primary, #3c932f);
+  color: #fff !important;
+}
+
+/* Foco con teclado */
+.btn-primario:focus,
+.btn-secundario:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+.btn-primario:focus-visible,
+.btn-secundario:focus-visible {
+  outline: 3px solid rgba(60, 147, 47, 0.45);
+  outline-offset: 2px;
+}
+
+/* Hover: se levanta con sombra (sin tono nuevo de verde) */
+.btn-primario:hover,
+.btn-secundario:hover {
+  box-shadow: var(--shadow-card, 0 6px 20px rgba(60, 147, 47, 0.18));
+  transform: translateY(-1px);
+}
+
+/* Click: se hunde */
+.btn-primario:active,
+.btn-secundario:active {
+  box-shadow: none;
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primario,
+  .btn-secundario {
+    transition: none;
+  }
+
+  .btn-primario:hover,
+  .btn-secundario:hover,
+  .btn-primario:active,
+  .btn-secundario:active {
+    transform: none;
+  }
+}

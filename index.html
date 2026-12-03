@@ -79,8 +79,9 @@ padding_top_mobile="100px" %}
           '#' or about_url contains 'mailto:' or about_url contains 'tel:' %} {%
           else %} {% assign about_url = about_url | relative_url %} {% endif %}
           {% endunless %}
-          <div class="border-first-button scroll-to-section">
+          <div class="scroll-to-section">
             <a
+              class="btn-secundario"
               href="{{ about_url }}"
               {%
               if
@@ -151,7 +152,7 @@ padding_top_mobile="100px" %}
     .sn-card-icon img { width: 28px; height: 28px; object-fit: contain; }
     .sn-card-title { flex: 1; font-weight: 600; font-size: 0.95rem; line-height: 1.4; }
     .sn-card-arrow { color: #3c932f; font-size: 1rem; }
-    .sobre-nosotros .border-first-button { margin-top: 4px; }
+    .sobre-nosotros .scroll-to-section { margin-top: 4px; }
 
     @media (min-width: 768px) {
       .sobre-nosotros { padding: 10px 48px; }

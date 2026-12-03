@@ -13,25 +13,6 @@
 }
 
 .carrera-detalle {
-  .cr-btn-pdf {
-    font-size: .9rem;
-    background-color: #3c932f;
-    border-color: #3c932f;
-    color: #fff;
-
-    &:hover,
-    &:focus {
-      background-color: #3c932f;
-      border-color: #3c932f;
-      color: #fff;
-    }
-
-    // Respuesta al click: se hunde 1px
-    &:active {
-      transform: translateY(1px);
-    }
-  }
-
   // Franja del encabezado (fondo apenas teal, distinto del resto)
   .cr-hero {
     background-color: #f6fbf4;
@@ -53,17 +34,6 @@
 
   .cr-intermedio {
     color: #3c932f;
-  }
-
-  .cr-volver {
-    font-size: .9rem;
-    color: #3c932f;
-    text-decoration: none;
-
-    &:hover,
-    &:focus {
-      color: #3c932f;
-    }
   }
 
   // Card resumen (tabla_datos): filas tipo tabla, mismo estilo que las fechas de Horarios
@@ -421,10 +391,6 @@
   @media (prefers-reduced-motion: reduce) {
     .cr-chevron .fa {
       transition: none;
-    }
-
-    .cr-btn-pdf:active {
-      transform: none;
     }
   }
 }

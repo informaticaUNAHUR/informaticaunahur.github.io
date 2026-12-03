@@ -92,21 +92,6 @@
     overflow-wrap: anywhere;
   }
 
-  .md-program-link {
-    border: 1px solid var(--md-accent);
-    border-radius: 0.4rem;
-    background-color: var(--md-accent-dark);
-    color: #fff !important;
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
-
-  .md-program-link:hover {
-    border-color: #3c932f;
-    background-color: #3c932f;
-    color: #fff !important;
-  }
-
   .md-content {
     border: 1px solid #e3ece2 !important;
     border-radius: 0.75rem;
@@ -201,10 +186,6 @@
       font-size: clamp(1.8rem, 8vw, 2.5rem);
     }
 
-    .md-program-link {
-      width: auto;
-    }
-
     .md-content {
       overflow-wrap: anywhere;
     }
@@ -226,8 +207,7 @@
     outline-offset: 3px;
   }
 
-  .md-badge-link:focus-visible,
-  .md-program-link:focus-visible {
+  .md-badge-link:focus-visible {
     box-shadow: 0 0 0 0.2rem rgba(60, 147, 47, 0.25);
   }
 
