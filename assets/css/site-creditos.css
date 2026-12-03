@@ -198,7 +198,7 @@
 }
 .site-creditos__btn--ghost:hover { border-color: var(--cr-accent); color: var(--cr-accent-dark) !important; }
 
-.site-creditos__btn--block { width: 100%; }
+.site-creditos__btn--block { width: 25% !important; min-width: 0; max-width: 100%; flex: 0 0 25%; }
 
 .site-creditos__card-actions { display: flex; }
 .site-creditos__card-actions--end { justify-content: flex-end; }
@@ -350,6 +350,7 @@
   .site-creditos__card { padding: 22px; }
   .site-creditos__card-actions, .site-creditos__card-actions--end { justify-content: stretch; }
   .site-creditos__btn { width: 100%; }
+  .site-creditos__btn--block { width: 25px !important; flex-basis: 25px; }
   .site-creditos__feature { padding: 22px; }
   .site-creditos__feature-title { font-size: 1.25rem; }
   .site-creditos__highlight { flex-direction: column; align-items: flex-start; padding: 24px; }
