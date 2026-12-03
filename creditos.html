@@ -8,35 +8,35 @@ permalink: /creditos/
 {% assign anterior = credits.botones | first %}
 
 <section class="site-creditos" aria-labelledby="creditos-title">
-  <div class="site-creditos__container">
+  <div class="page-hero px-3 px-md-5">
+    <div class="container-fluid">
+      <div class="site-creditos__hero">
+        <div class="site-creditos__hero-copy">
+          <p class="site-creditos__kicker">{{ credits.subtitulo | default: "CRÉDITOS" }}</p>
+          <h1 id="creditos-title" class="site-creditos__title">{{ credits.titulo | default: "Nuevo sistema de créditos SACAU" }}</h1>
+        </div>
 
-    <div class="site-creditos__hero">
-      <div class="site-creditos__hero-copy">
-        <p class="site-creditos__kicker">{{ credits.subtitulo | default: "CRÉDITOS" }}</p>
-        <h1 id="creditos-title" class="site-creditos__title">{{ credits.titulo | default: "Nuevo sistema de créditos SACAU" }}</h1>
-        {% if credits.parrafo %}
-        <p class="site-creditos__lead">{{ credits.parrafo }}</p>
-        {% endif %}
-        <hr class="site-creditos__rule" aria-hidden="true">
-      </div>
-
-      <div class="site-creditos__stats" aria-label="Resumen de créditos">
-        <article class="site-creditos__stat">
-          <div class="site-creditos__stat-icon" aria-hidden="true"><i class="fa fa-graduation-cap"></i></div>
-          <p class="site-creditos__stat-value">30 Créditos</p>
-          <p class="site-creditos__stat-label">Licenciaturas</p>
-        </article>
-        <article class="site-creditos__stat">
-          <div class="site-creditos__stat-icon" aria-hidden="true"><i class="fa fa-cog"></i></div>
-          <p class="site-creditos__stat-value">12 Créditos</p>
-          <p class="site-creditos__stat-label">Tecnicaturas</p>
-        </article>
-        <article class="site-creditos__stat">
-          <div class="site-creditos__stat-icon" aria-hidden="true"><i class="fa fa-clock-o"></i></div>
-          <p class="site-creditos__stat-value">1 Crédito = 25 horas</p>
-        </article>
+        <div class="site-creditos__stats" aria-label="Resumen de créditos">
+          <article class="site-creditos__stat">
+            <div class="site-creditos__stat-icon" aria-hidden="true"><i class="fa fa-graduation-cap"></i></div>
+            <p class="site-creditos__stat-value">30 Créditos</p>
+            <p class="site-creditos__stat-label">Licenciaturas</p>
+          </article>
+          <article class="site-creditos__stat">
+            <div class="site-creditos__stat-icon" aria-hidden="true"><i class="fa fa-cog"></i></div>
+            <p class="site-creditos__stat-value">12 Créditos</p>
+            <p class="site-creditos__stat-label">Tecnicaturas</p>
+          </article>
+          <article class="site-creditos__stat">
+            <div class="site-creditos__stat-icon" aria-hidden="true"><i class="fa fa-clock-o"></i></div>
+            <p class="site-creditos__stat-value">1 Crédito = 25 horas</p>
+          </article>
+        </div>
       </div>
     </div>
+  </div>
+
+  <div class="site-creditos__container">
 
     <div class="site-creditos__cta-grid">
       <article class="site-creditos__card">

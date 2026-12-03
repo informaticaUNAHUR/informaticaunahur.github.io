@@ -4,6 +4,13 @@ title: "Catálogo Oficial de Créditos"
 permalink: /catalogo-creditos/
 ---
 
+<div class="page-hero px-3 px-md-5">
+  <div class="container-fluid">
+    <h1 id="catalogo-title" class="page-hero__titulo">Sistema Anterior: Catálogo</h1>
+    <div class="page-hero__linea" aria-hidden="true"></div>
+  </div>
+</div>
+
 <section class="site-creditos site-creditos--catalog" aria-labelledby="catalogo-title">
   <div class="site-creditos__container">
 
@@ -13,14 +20,7 @@ permalink: /catalogo-creditos/
       </a>
     </div>
 
-    <div class="site-creditos__hero site-creditos__hero--single">
-      <div class="site-creditos__hero-copy">
-        <p class="site-creditos__kicker">CRÉDITOS</p>
-        <h1 id="catalogo-title" class="site-creditos__title">Sistema Anterior: Catálogo</h1>
-        <p class="site-creditos__lead">Tecnicatura Universitaria en Programación / Tecnicatura Universitaria en Redes y Operaciones</p>
-        <hr class="site-creditos__rule" aria-hidden="true">
-      </div>
-    </div>
+    <p class="site-creditos__lead">Tecnicatura Universitaria en Programación / Tecnicatura Universitaria en Redes y Operaciones</p>
 
     <div class="site-creditos__catalog-actions">
       <a href="{{ '/assets/pdf/creditos/202206-catalogo-creditos-tecnicaturas-informatica.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" class="site-creditos__btn btn-primario">

@@ -9,7 +9,7 @@
   --cr-muted: var(--text-muted, #5b5c5e);
   --cr-border: var(--border, #e3ece2);
   --cr-bg: var(--bg, #ffffff);
-  padding: 64px 0 80px;
+  padding: 0 0 80px;
   background: var(--cr-bg);
   color: var(--cr-text);
   font-family: "Poppins", sans-serif;
@@ -19,21 +19,21 @@
   width: 100%;
   max-width: none;
   margin: 0 ;
-  padding: 0 40px;
+  padding: 48px 40px 0;
 }
 
 .site-creditos__kicker {
   display: inline-block;
   margin-bottom: 12px;
   color: var(--cr-accent);
-  font-size: 0.82rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
 
 .site-creditos__title {
-  margin: 0 0 20px;
+  margin: 0;
   color: var(--cr-navy);
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 800;
@@ -47,6 +47,10 @@
   font-size: 1rem;
   line-height: 1.8;
   max-width: 760px;
+}
+
+.site-creditos__container > .site-creditos__lead {
+  margin-bottom: 32px;
 }
 
 .site-creditos__rule {
@@ -64,8 +68,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 660px);
   gap: 36px;
-  align-items: start;
-  margin-bottom: 40px;
+  align-items: center;
+  margin-bottom: 0;
 }
 
 .site-creditos__stats {
@@ -372,8 +376,8 @@
 }
 
 @media (max-width: 767.98px) {
-  .site-creditos { padding: 48px 0 64px; }
-  .site-creditos__container { padding: 0 18px; }
+  .site-creditos { padding: 0 0 64px; }
+  .site-creditos__container { padding: 32px 18px 0; }
   .site-creditos__stats { grid-template-columns: 1fr; max-width: 100%; }
   .site-creditos__stat { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; text-align: left; align-items: center; padding: 18px; }
   .site-creditos__stat-icon { grid-row: span 2; margin: 0; }
