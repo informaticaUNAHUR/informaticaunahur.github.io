@@ -14,6 +14,9 @@ permalink: /creditos/
         <div class="site-creditos__hero-copy">
           <p class="site-creditos__kicker">{{ credits.subtitulo | default: "CRÉDITOS" }}</p>
           <h1 id="creditos-title" class="site-creditos__title">{{ credits.titulo | default: "Nuevo sistema de créditos SACAU" }}</h1>
+          {% if credits.parrafo %}
+          <p class="site-creditos__lead">{{ credits.parrafo }}</p>
+          {% endif %}
         </div>
 
         <div class="site-creditos__stats" aria-label="Resumen de créditos">

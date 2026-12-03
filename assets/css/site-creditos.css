@@ -49,6 +49,10 @@
   max-width: 760px;
 }
 
+.site-creditos__hero-copy .site-creditos__lead {
+  margin-top: 24px;
+}
+
 .site-creditos__container > .site-creditos__lead {
   margin-bottom: 32px;
 }
