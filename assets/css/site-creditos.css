@@ -17,9 +17,9 @@
 
 .site-creditos__container {
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
+  max-width: none;
+  margin: 0 ;
+  padding: 0 40px;
 }
 
 .site-creditos__kicker {
@@ -113,7 +113,7 @@
 /* CTA cards */
 .site-creditos__cta-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr ;
   gap: 24px;
   margin-bottom: 56px;
 }
@@ -244,9 +244,17 @@
   padding: 28px;
 }
 
+.site-creditos__feature-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
 .site-creditos__feature-icon {
   width: 44px;
   height: 44px;
+  flex: 0 0 44px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
@@ -254,11 +262,10 @@
   background: var(--cr-accent-soft-2);
   color: var(--cr-accent-dark);
   font-size: 1rem;
-  margin-bottom: 18px;
 }
 
 .site-creditos__feature-title {
-  margin: 0 0 10px;
+  margin: 0;
   color: var(--cr-navy);
   font-size: 1.4rem;
   font-weight: 700;
@@ -315,6 +322,15 @@
   font-size: 1rem;
   line-height: 1.75;
 }
+
+.site-creditosfooter-cta {
+  margin-top: 40px;
+}
+
+.site-creditosfooter-cta .site-creditos__card {
+  max-width: 100%;
+}
+
 
 /* Responsive */
 @media (max-width: 991.98px) {

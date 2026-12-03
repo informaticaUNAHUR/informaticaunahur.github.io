@@ -41,33 +41,6 @@ permalink: /creditos/
     <div class="site-creditos__cta-grid">
       <article class="site-creditos__card">
         <div class="site-creditos__card-head">
-          <div class="site-creditos__card-icon" aria-hidden="true"><i class="fa fa-file-text-o"></i></div>
-          <div>
-            <h2 class="site-creditos__card-title">Sistema de créditos anterior</h2>
-            <p class="site-creditos__card-kicker">Vigente hasta primer cuatrimestre 2026.</p>
-          </div>
-        </div>
-        <p class="site-creditos__card-text">Si necesitás consultar el plan anterior, podés acceder al sistema de créditos vigente hasta el primer cuatrimestre de 2026.</p>
-        <div class="site-creditos__card-actions site-creditos__card-actions--end">
-          {% if anterior %}
-            {% assign anterior_url = anterior.url %}
-            {% unless anterior.externo %}
-              {% if anterior_url contains '://' or anterior_url contains '#' or anterior_url contains 'mailto:' or anterior_url contains 'tel:' %}
-              {% else %}
-                {% assign anterior_url = anterior_url | relative_url %}
-              {% endif %}
-            {% endunless %}
-            <a class="site-creditos__btn site-creditos__btn--ghost" href="{{ anterior_url }}"{% if anterior.externo %} target="_blank" rel="noopener noreferrer"{% endif %}>
-              {{ anterior.texto | default: "Sistema de créditos anterior" }} <span aria-hidden="true">→</span>
-            </a>
-          {% else %}
-            <a class="site-creditos__btn site-creditos__btn--ghost" href="{{ '/catalogo-creditos/' | relative_url }}">Sistema de créditos anterior <span aria-hidden="true">→</span></a>
-          {% endif %}
-        </div>
-      </article>
-
-      <article class="site-creditos__card">
-        <div class="site-creditos__card-head">
           <div class="site-creditos__card-icon" aria-hidden="true"><i class="fa fa-th-large"></i></div>
           <div>
             <h2 class="site-creditos__card-title">Nuevo catálogo: ACA Experiencias Formativas</h2>
@@ -98,23 +71,31 @@ permalink: /creditos/
 
       <div class="site-creditos__features">
         <article class="site-creditos__feature">
+          <div class="site-creditos__feature-head">
           <div class="site-creditos__feature-icon" aria-hidden="true"><i class="fa fa-clock-o"></i></div>
           <h3 class="site-creditos__feature-title">Reconoce tu tiempo de aprendizaje</h3>
+        </div>
           <p class="site-creditos__feature-text">Valida las experiencias y saberes adquiridos en distintos ámbitos: educativos, laborales, sociales y comunitarios.</p>
         </article>
         <article class="site-creditos__feature">
+          <div class="site-creditos__feature-head">
           <div class="site-creditos__feature-icon" aria-hidden="true"><i class="fa fa-link"></i></div>
           <h3 class="site-creditos__feature-title">Equivalencias entre carreras</h3>
+        </div>
           <p class="site-creditos__feature-text">Facilita el reconocimiento de créditos entre carreras de la misma universidad, favoreciendo la movilidad académica.</p>
         </article>
         <article class="site-creditos__feature">
+          <div class="site-creditos__feature-head">
           <div class="site-creditos__feature-icon" aria-hidden="true"><i class="fa fa-users"></i></div>
           <h3 class="site-creditos__feature-title">Criterios comunes en UNAHUR</h3>
+        </div>
           <p class="site-creditos__feature-text">Todas las tecnicaturas y licenciaturas comparten un mismo marco de referencia para la asignación y reconocimiento de créditos.</p>
         </article>
         <article class="site-creditos__feature">
+          <div class="site-creditos__feature-head">
           <div class="site-creditos__feature-icon" aria-hidden="true"><i class="fa fa-file-text-o"></i></div>
           <h3 class="site-creditos__feature-title">Todas las materias también se cuantifican</h3>
+        </div>
           <p class="site-creditos__feature-text">Además de las materias, se incluyen actividades de extensión, investigación, cultura, deporte y cursos formativos.</p>
         </article>
       </div>
@@ -127,6 +108,35 @@ permalink: /creditos/
         </div>
       </article>
     </section>
+
+    <div class="site-creditos__footer-cta">
+      <article class="site-creditos__card">
+        <div class="site-creditos__card-head">
+          <div class="site-creditos__card-icon" aria-hidden="true"><i class="fa fa-file-text-o"></i></div>
+          <div>
+            <h2 class="site-creditos__card-title">Sistema de créditos anterior</h2>
+            <p class="site-creditos__card-kicker">Vigente hasta primer cuatrimestre 2026.</p>
+          </div>
+        </div>
+        <p class="site-creditos__card-text">Si necesitás consultar el plan anterior, podés acceder al sistema de créditos vigente hasta el primer cuatrimestre de 2026.</p>
+        <div class="site-creditos__card-actions site-creditos__card-actions--end">
+          {% if anterior %}
+            {% assign anterior_url = anterior.url %}
+            {% unless anterior.externo %}
+              {% if anterior_url contains '://' or anterior_url contains '#' or anterior_url contains 'mailto:' or anterior_url contains 'tel:' %}
+              {% else %}
+                {% assign anterior_url = anterior_url | relative_url %}
+              {% endif %}
+            {% endunless %}
+            <a class="site-creditos__btn site-creditos__btn--ghost" href="{{ anterior_url }}"{% if anterior.externo %} target="_blank" rel="noopener noreferrer"{% endif %}>
+              {{ anterior.texto | default: "Sistema de créditos anterior" }} <span aria-hidden="true">→</span>
+            </a>
+          {% else %}
+            <a class="site-creditos__btn site-creditos__btn--ghost" href="{{ '/catalogo-creditos/' | relative_url }}">Sistema de créditos anterior <span aria-hidden="true">→</span></a>
+          {% endif %}
+        </div>
+      </article>
+    </div>
 
   </div>
 </section>
