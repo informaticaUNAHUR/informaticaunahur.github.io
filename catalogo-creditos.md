@@ -1,203 +1,47 @@
 ---
-layout: page
+layout: default
 title: "Catálogo Oficial de Créditos"
-menu: no
 permalink: /catalogo-creditos/
-
 ---
 
-<div style="margin-bottom: 16px;">
-  <a href="{{ '/creditos/' | relative_url }}"
-     style="display:inline-flex; align-items:center; gap:6px; padding:8px 18px; background:#f0fafa; color:#4db6ad; border:1.5px solid #4db6ad; border-radius:6px; text-decoration:none; font-weight:600; font-size:0.92rem;">
-    ← Volver a Créditos
-  </a>
-</div>
+<section class="site-creditos site-creditos--catalog" aria-labelledby="catalogo-title">
+  <div class="site-creditos__container">
 
-<div style="margin-bottom: 40px; text-align: center;">
-  <a href="{{ '/assets/pdf/creditos/202206-catalogo-creditos-tecnicaturas-informatica.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer"
-     style="display:inline-block; padding:12px 28px; background:#4db6ad; color:#fff; border-radius:6px; text-decoration:none; font-weight:600; font-size:1rem;">
-    📄 Descargar catálogo en PDF
-  </a>
-</div>
+    <div class="site-creditos__catalog-top">
+      <a href="{{ '/creditos/' | relative_url }}" class="site-creditos__btn site-creditos__btn--ghost site-creditos__btn--sm">
+        <span aria-hidden="true">←</span> Volver a Créditos
+      </a>
+    </div>
 
+    <div class="site-creditos__hero site-creditos__hero--single">
+      <div class="site-creditos__hero-copy">
+        <p class="site-creditos__kicker">CRÉDITOS</p>
+        <h1 id="catalogo-title" class="site-creditos__title">Sistema Anterior: Catálogo</h1>
+        <p class="site-creditos__lead">Tecnicatura Universitaria en Programación / Tecnicatura Universitaria en Redes y Operaciones</p>
+        <hr class="site-creditos__rule" aria-hidden="true">
+      </div>
+    </div>
 
-<style>
-	/* info (hed, dek, source, credit) */
-.rg-container {
-  font-family: 'Lato', Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.4;
-  margin: 0;
-  padding: 1em 0.5em;
-  color: #222;
-}
-.rg-header {
-  margin-bottom: 1em;
-  text-align: left;
-}
+    <div class="site-creditos__catalog-actions">
+      <a href="{{ '/assets/pdf/creditos/202206-catalogo-creditos-tecnicaturas-informatica.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" class="site-creditos__btn site-creditos__btn--solid">
+        <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Descargar catálogo en PDF
+      </a>
+    </div>
 
-.rg-header > * {
-  display: block;
-}
-.rg-hed {
-  font-weight: bold;
-  font-size: 1.4em;
-}
-.rg-dek {
-  font-size: 1em;
-}
-
-.rg-source {
-  margin: 0;
-  font-size: 0.75em;
-  text-align: right;
-}
-.rg-source .pre-colon {
-  text-transform: uppercase;
-}
-
-.rg-source .post-colon {
-  font-weight: bold;
-}
-
-/* table */
-table.rg-table {
-  width: 100%;
-  margin-bottom: 0.5em;
-  font-size: 1em;
-  border-collapse: collapse;
-  border-spacing: 0;
-}
-table.rg-table tr {
-  -moz-box-sizing: border-box;
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-size: 100%;
-  font: inherit;
-  vertical-align: baseline;
-  text-align: left;
-  color: #333;
-}
-table.rg-table thead {
-  border-bottom: 3px solid #ddd;
-}
-table.rg-table tr {
-  border-bottom: 1px solid #ddd;
-  color: #222;
-}
-table.rg-table tr.highlight {
-  background-color: #dcf1f0 !important;
-}
-table.rg-table.zebra tr:nth-child(even) {
-  background-color: #f6f6f6;
-}
-table.rg-table th {
-  font-weight: bold;
-  padding: 0.35em;
-  font-size: 0.9em;
-}
-table.rg-table td {
-  padding: 0.35em;
-  font-size: 0.9em;
-}
-table.rg-table .highlight td {
-  font-weight: bold;
-}
-table.rg-table th.number,
-td.number {
-  text-align: right;
-}
-
-/* media queries */
-@media screen and (max-width: 600px) {
-  .rg-container {
-    max-width: 600px;
-    margin: 0 auto;
-  }
-  table.rg-table {
-    width: 100%;
-  }
-  table.rg-table tr.hide-mobile,
-  table.rg-table th.hide-mobile,
-  table.rg-table td.hide-mobile {
-    display: none;
-  }
-  table.rg-table thead {
-    display: none;
-  }
-  table.rg-table tbody {
-    width: 100%;
-  }
-  table.rg-table tr,
-  table.rg-table th,
-  table.rg-table td {
-    display: block;
-    padding: 0;
-  }
-  table.rg-table tr {
-    border-bottom: none;
-    margin: 0 0 1em 0;
-    padding: 0.5em;
-  }
-  table.rg-table tr.highlight {
-    background-color: inherit !important;
-  }
-  table.rg-table.zebra tr:nth-child(even) {
-    background-color: transparent;
-  }
-  table.rg-table.zebra td:nth-child(even) {
-    background-color: #f6f6f6;
-  }
-  table.rg-table tr:nth-child(even) {
-    background-color: transparent;
-  }
-  table.rg-table td {
-    padding: 0.5em 0 0.25em 0;
-    border-bottom: 1px dotted #ccc;
-    text-align: right;
-  }
-  table.rg-table td[data-title]:before {
-    content: attr(data-title);
-    font-weight: bold;
-    display: inline-block;
-    content: attr(data-title);
-    float: left;
-    margin-right: 0.5em;
-    font-size: 0.95em;
-  }
-  table.rg-table td:last-child {
-    padding-right: 0;
-    border-bottom: 2px solid #ccc;
-  }
-  table.rg-table td:empty {
-    display: none;
-  }
-  table.rg-table .highlight td {
-    background-color: inherit;
-    font-weight: normal;
-  }
-}
-
-</style>
-<div class='rg-container'>
-	<table class='rg-table' summary='Catálogo Oficial de Créditos'>
-		<caption class='rg-header'>
-			<span class='rg-hed'>Catálogo Oficial de Créditos</span>
-			<span class='rg-dek'>Tecnicatura Universitaria en Programación / Tecnicatura Universitaria en Redes y Operaciones</span>
-		</caption>
-		<thead>
-			<tr>
-				<th class='text '>Área de actividad / Dispositivo</th>
-				<th class='text '>Actividad</th>
-				<th class='text '>Características</th>
-				<th class='text '>Requisitos</th>
-				<th class='text '>Créditos a otorgar</th>
-			</tr>
-		</thead>
-		<tbody>
-				<tr class=''>
+    <div class="site-creditos__table-card">
+      <div class="site-creditos__table-wrap">
+        <table class="site-creditos__table" summary="Catálogo Oficial de Créditos">
+          <thead>
+            <tr>
+              <th>Área de actividad / Dispositivo</th>
+              <th>Actividad</th>
+              <th>Características</th>
+              <th>Requisitos</th>
+              <th>Créditos a otorgar</th>
+            </tr>
+          </thead>
+          <tbody>
+<tr class=''>
 					<td class='text ' data-title='Área de actividad / Dispositivo'><strong>Espacio de Integración Curricular</strong></td>
 					<td class='text ' data-title='Actividad'>Desarrollo de Aplicaciones, en UNAHUR</td>
 					<td class='text ' data-title='Características'>Integración de los contenidos incorporados en las diferentes actividades curriculares del plan de estudios mediante la implementación de una aplicación con funcionalidades acotadas. No se pueden acreditar puntos por esta actividad y por la PPS .</td>
@@ -381,6 +225,10 @@ td.number {
 					<td class='text ' data-title='Requisitos'></td>
 					<td class='text ' data-title='Créditos a otorgar'>A determinar Max:  5</td>
 				</tr>
-		</tbody>
-	</table>
-</div>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
