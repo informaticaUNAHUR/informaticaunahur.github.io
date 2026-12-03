@@ -34,7 +34,7 @@
 
 .site-creditos__title {
   margin: 0;
-  color: var(--cr-navy);
+  color: #172b4d; /* mismo azul que .page-hero__titulo */
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 800;
   line-height: 1.15;
