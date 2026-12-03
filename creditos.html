@@ -13,7 +13,12 @@ permalink: /creditos/
       <div class="site-creditos__hero">
         <div class="site-creditos__hero-copy">
           <p class="site-creditos__kicker">{{ credits.subtitulo | default: "CRÉDITOS" }}</p>
-          <h1 id="creditos-title" class="site-creditos__title">{{ credits.titulo | default: "Nuevo sistema de créditos SACAU" }}</h1>
+          {% assign titulo_creditos = credits.titulo | default: "Nuevo sistema de créditos SACAU" %}
+          {% assign partes_titulo = titulo_creditos | split: " de " %}
+          {% assign acento_titulo = titulo_creditos | remove_first: partes_titulo[0] | strip %}
+          <h1 id="creditos-title" class="site-creditos__title">
+            {{ partes_titulo[0] }}{% if partes_titulo.size > 1 %} <span class="page-hero__acento">{{ acento_titulo }}</span>{% endif %}
+          </h1>
           <div class="page-hero__linea" aria-hidden="true"></div>
           {% if credits.parrafo %}
           <p class="site-creditos__lead">{{ credits.parrafo }}</p>

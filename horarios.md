@@ -11,7 +11,11 @@ permalink: /horarios/
   <!-- Hero (cabecera común: _sass/_page-hero.scss) -->
   <div class="page-hero px-3 px-md-5">
     <div class="container-fluid">
-      <h1 class="page-hero__titulo">{{ h.titulo }}</h1>
+      {% assign partes_titulo = h.titulo | split: " de " %}
+      {% assign acento_titulo = h.titulo | remove_first: partes_titulo[0] | strip %}
+      <h1 class="page-hero__titulo">
+        {{ partes_titulo[0] }}{% if partes_titulo.size > 1 %} <span class="page-hero__acento">{{ acento_titulo }}</span>{% endif %}
+      </h1>
       <div class="page-hero__linea"></div>
     </div>
   </div>
