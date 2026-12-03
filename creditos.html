@@ -41,12 +41,12 @@ permalink: /creditos/
     <div class="site-creditos__cta-grid">
       <article class="site-creditos__card">
         <div class="site-creditos__card-head">
-          <div class="site-creditos__card-icon" aria-hidden="true"><i class="fa fa-th-large"></i></div>
+          <div class="site-creditos__card-icon" aria-hidden="true"><i class="fa fa-book"></i></div>
           <div>
             <h2 class="site-creditos__card-title">Nuevo catálogo: ACA Experiencias Formativas</h2>
+            <p class="site-creditos__card-text">{{ credits.texto_previo_planilla | default: "Accedé al catálogo completo de experiencias formativas en formato de Google Sheet." }}</p>
           </div>
         </div>
-        <p class="site-creditos__card-text">{{ credits.texto_previo_planilla | default: "Accedé al catálogo completo de experiencias formativas en formato de Google Sheet." }}</p>
         <div class="site-creditos__card-actions">
           {% if credits.planilla and credits.planilla.url %}
             {% assign planilla_url = credits.planilla.url %}
