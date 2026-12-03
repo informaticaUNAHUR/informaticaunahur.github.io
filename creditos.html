@@ -113,16 +113,17 @@ permalink: /creditos/
       </article>
     </section>
 
-    <div class="site-creditos__footer-cta">
+    <!-- Mismo formato que la card de arriba (cta-grid): ícono | texto | botón -->
+    <div class="site-creditos__footer-cta site-creditos__cta-grid">
       <article class="site-creditos__card">
         <div class="site-creditos__card-head">
           <div class="site-creditos__card-icon" aria-hidden="true"><i class="fa fa-file-text-o"></i></div>
           <div>
             <h2 class="site-creditos__card-title">Sistema de créditos anterior</h2>
             <p class="site-creditos__card-kicker">Vigente hasta primer cuatrimestre 2026.</p>
+            <p class="site-creditos__card-text">Si necesitás consultar el plan anterior, podés acceder al sistema de créditos vigente hasta el primer cuatrimestre de 2026.</p>
           </div>
         </div>
-        <p class="site-creditos__card-text">Si necesitás consultar el plan anterior, podés acceder al sistema de créditos vigente hasta el primer cuatrimestre de 2026.</p>
         <div class="site-creditos__card-actions site-creditos__card-actions--end">
           {% if anterior %}
             {% assign anterior_url = anterior.url %}
