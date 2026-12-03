@@ -62,7 +62,7 @@
 /* Hero */
 .site-creditos__hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 620px);
   gap: 36px;
   align-items: start;
   margin-bottom: 40px;
@@ -72,14 +72,17 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+  min-width: 0;
 }
 
 .site-creditos__stat {
   background: #f3fbf6;
   border: 1px solid #dff1e6;
   border-radius: 14px;
-  padding: 22px 16px;
+  padding: 28px 14px;
   text-align: center;
+  min-width: 0;
+  min-height: 230px;
 }
 
 .site-creditos__stat-icon {
@@ -98,9 +101,21 @@
 .site-creditos__stat-value {
   margin: 0;
   color: var(--cr-navy);
-  font-size: 1.7rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
   font-weight: 800;
   line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.site-creditos__stat:nth-child(3) .site-creditos__stat-value {
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+}
+
+.site-creditos__stat:nth-child(3) .site-creditos__stat-value span {
+  display: block;
 }
 
 .site-creditos__stat-label {
@@ -356,7 +371,11 @@
   .site-creditos__card { padding: 22px; }
   .site-creditos__card-actions, .site-creditos__card-actions--end { justify-content: stretch; }
   .site-creditos__btn { width: 100%; }
-  .site-creditos__btn--block { width: 25px !important; flex-basis: 25px; }
+  .site-creditos__btn--block {
+    width: 100% !important;
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
   .site-creditos__feature { padding: 22px; }
   .site-creditos__feature-title { font-size: 1.25rem; }
   .site-creditos__highlight { flex-direction: column; align-items: flex-start; padding: 24px; }
