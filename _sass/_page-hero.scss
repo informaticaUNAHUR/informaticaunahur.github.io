@@ -1,0 +1,41 @@
+// Cabecera común de las páginas de listado (Carreras, Materias, Horarios):
+// misma franja, mismo alto, mismo título y misma línea debajo.
+
+.page-hero {
+  background-color: #f6fbf4;
+  border-bottom: 1px solid #e3ece2;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+
+  .page-hero__titulo {
+    margin: 0;
+    color: #172b4d;
+    font-size: 3.125rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .page-hero__acento {
+    color: #3c932f;
+  }
+
+  .page-hero__linea {
+    width: 50px;
+    height: 2px;
+    margin-top: 1.5rem;
+    background-color: #3c932f;
+  }
+
+  @media (max-width: 575.98px) {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+
+    .page-hero__titulo {
+      font-size: 2.2rem;
+    }
+
+    .page-hero__linea {
+      margin-top: 1rem;
+    }
+  }
+}

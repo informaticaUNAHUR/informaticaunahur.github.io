@@ -4,11 +4,11 @@ layout: default
 
 <style>
   .novedad {
-    --nv-accent: #4db6ad;
-    --nv-accent-dark: #3a9d95;
-    --nv-accent-soft: #f0fafa;
-    --nv-ink: #1a1a2e;
-    --nv-text: #2d3436;
+    --nv-accent: var(--brand-primary, #3c932f);
+    --nv-accent-dark: var(--brand-primary-dark, #3c932f);
+    --nv-accent-soft: var(--brand-primary-soft, #eaf7e8);
+    --nv-ink: var(--brand-ink, #172b4d);
+    --nv-text: var(--text, #2d3436);
   }
 
   .novedad .breadcrumb-item + .breadcrumb-item::before { color: #adb5bd; }
@@ -37,18 +37,6 @@ layout: default
     font-size: clamp(1.9rem, 4vw + .5rem, 3rem);
   }
 
-   .novedad .nv-btn-back {
-    background: #ffffff !important;
-    border: 2px solid var(--nv-accent) !important;
-    color: var(--nv-accent-dark) !important;
-    box-shadow: none !important;
-    transition: background-color .2s ease, color .2s ease;
-  }
-  .novedad .nv-btn-back:hover,
-  .novedad .nv-btn-back:focus-visible {
-    background: var(--nv-accent) !important;
-    color: #fff !important;
-  }
   .novedad a:focus-visible {
     outline: 3px solid var(--nv-accent);
     outline-offset: 3px;
@@ -68,9 +56,10 @@ layout: default
       pointer-events: none;
       margin-top: 1.5rem;
     }
-    .novedad .nv-footer-wrap .nv-btn-back {
+    /* En mobile el botón flota sobre el texto: sombra para que se despegue */
+    .novedad .nv-footer-wrap .btn-secundario {
       pointer-events: auto;
-      box-shadow: 0 4px 12px rgba(77, 182, 173, 0.25);
+      box-shadow: 0 4px 12px rgba(60, 147, 47, 0.25);
     }
   }
 
@@ -115,7 +104,7 @@ layout: default
   .content-post pre { overflow-x: auto; padding: 1rem; background: #f8f9fa; border-radius: .5rem; }
   .content-post blockquote {
     border-left: 4px solid var(--nv-accent);
-    background: #f8fdfc;
+    background: #f6fbf4;
     padding: 1.25rem 1.75rem;
     margin: 2rem 0;
     border-radius: 0 .5rem .5rem 0;
@@ -182,7 +171,7 @@ layout: default
         <footer class="pt-0 mt-0" style="background: transparent !important; margin-top: -1.5rem !important; padding-bottom: env(safe-area-inset-bottom, 0);">
           <div class="nv-footer-wrap">
             <a href="{{ '/novedades/' | relative_url }}"
-               class="btn nv-btn-back d-inline-flex align-items-center gap-2 px-3 py-1 rounded-3 fw-semibold" style="font-size: 0.9rem;">
+               class="btn-secundario">
               <span aria-hidden="true">←</span>
               Volver a Novedades
             </a>

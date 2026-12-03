@@ -1,9 +1,9 @@
 .site-contacto {
-  --sc-accent: #22c55e;
-  --sc-accent-soft: #dcfce7;
-  --sc-navy: #0a1b54;
-  --sc-text: #4b5563;
-  --sc-border: #e5e7eb;
+  --sc-accent: var(--brand-primary, #3c932f);
+  --sc-accent-soft: var(--brand-primary-soft, #eaf7e8);
+  --sc-navy: var(--brand-ink-deep, #0a1b54);
+  --sc-text: var(--text-muted, #5b5c5e);
+  --sc-border: var(--border, #e3ece2);
   padding: 64px 0 80px;
   background: #fff;
   color: var(--sc-text);
@@ -98,7 +98,7 @@
   margin-bottom: 20px;
   border-radius: 50%;
   background: var(--sc-accent-soft);
-  color: #16a34a;
+  color: #3c932f;
   font-size: 1.4rem;
 }
 
@@ -154,7 +154,7 @@
   height: 34px;
   border-radius: 50%;
   background: var(--sc-accent-soft);
-  color: #16a34a;
+  color: #3c932f;
   font-size: 0.9rem;
 }
 
@@ -178,7 +178,7 @@
 }
 
 a.site-contacto__item-value {
-  color: #059669;
+  color: #3c932f;
   text-decoration: none;
   transition: text-decoration 0.2s ease;
 }
@@ -376,7 +376,7 @@ a.site-contacto__item-value:focus {
   height: 30px;
   border-radius: 50%;
   background: var(--sc-accent-soft);
-  color: #15803d;
+  color: #3c932f;
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -406,7 +406,7 @@ a.site-contacto__item-value:focus {
 .site-contacto__acc-btn:not(.collapsed) .site-contacto__acc-chevron {
   transform: rotate(180deg);
   background: var(--sc-accent-soft);
-  color: #15803d;
+  color: #3c932f;
 }
 
 .site-contacto__acc-body {

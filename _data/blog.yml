@@ -79,13 +79,13 @@ items:
     contenido: |
       <h5>Usuario SIU</h5>
       <p>Para acceder a los sistemas de UNAHUR necesitás solicitar tu usuario SIU.</p>
-      <a href="https://servicios.unahur.edu.ar/unahur3w/acceso" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-bottom:18px; padding:10px 22px; background:#4db6ad; color:#fff; border-radius:6px; text-decoration:none; font-weight:600; font-size:0.95rem;">🔑 Solicitar usuario SIU</a>
+      <a href="https://servicios.unahur.edu.ar/unahur3w/acceso" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-bottom:18px; padding:10px 22px; background:#3c932f; color:#fff; border-radius:6px; text-decoration:none; font-weight:600; font-size:0.95rem;">🔑 Solicitar usuario SIU</a>
       <h5>Campus Virtual</h5>
       <p>Accedé al campus virtual con tu usuario SIU para ver materiales, foros y entregas de cada materia.</p>
-      <a href="https://campus.unahur.edu.ar/" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-bottom:18px; padding:10px 22px; background:#4db6ad; color:#fff; border-radius:6px; text-decoration:none; font-weight:600; font-size:0.95rem;">🎓 Ir al Campus Virtual</a>
+      <a href="https://campus.unahur.edu.ar/" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-bottom:18px; padding:10px 22px; background:#3c932f; color:#fff; border-radius:6px; text-decoration:none; font-weight:600; font-size:0.95rem;">🎓 Ir al Campus Virtual</a>
       <h5>Email estudiantil</h5>
       <p>Para solicitar tu email estudiantil escribí a <strong>informatica@unahur.edu.ar</strong>.</p>
-      <a href="mailto:informatica@unahur.edu.ar" style="display:inline-block; padding:10px 22px; background:#4db6ad; color:#fff; border-radius:6px; text-decoration:none; font-weight:600; font-size:0.95rem;">✉️ Solicitar email estudiantil</a>
+      <a href="mailto:informatica@unahur.edu.ar" style="display:inline-block; padding:10px 22px; background:#3c932f; color:#fff; border-radius:6px; text-decoration:none; font-weight:600; font-size:0.95rem;">✉️ Solicitar email estudiantil</a>
 
   - categoria: Cursada
     fecha: "2026"
@@ -96,4 +96,4 @@ items:
     contenido: |
       <p>La mayor parte de las materias de informática se distribuyen en el edificio Malvinas Argentinas, Justicia Social y Trabajo Argentino. En algunos casos, en La Patria, Gratuidad Universitaria o en el anexo de Calasanz.</strong>.</p>
       <p>Los horarios y aulas de cada materia se publican al inicio de cada cuatrimestre en el sistema de aulas.</p>
-      <a href="https://cpudondecurso.unahur.edu.ar/" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:12px; padding:10px 22px; background:#4db6ad; color:#fff; border-radius:6px; text-decoration:none; font-weight:600; font-size:0.95rem;">🏫 Buscar mi aula</a>
+      <a href="https://cpudondecurso.unahur.edu.ar/" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:12px; padding:10px 22px; background:#3c932f; color:#fff; border-radius:6px; text-decoration:none; font-weight:600; font-size:0.95rem;">🏫 Buscar mi aula</a>

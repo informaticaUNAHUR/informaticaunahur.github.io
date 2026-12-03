@@ -1,8 +1,8 @@
 import PDFDocument from "pdfkit";
 import { createWriteStream } from "fs";
 
-const DARK = "#1a1a2e";
-const TEAL = "#4db6ad";
+const DARK = "#172b4d";
+const TEAL = "#3c932f";
 const GRAY = "#444444";
 const LGRAY = "#777777";
 const ML = 56,
@@ -146,7 +146,7 @@ function warning(text) {
 function infoBox(text) {
   checkSpace(32);
   const startY = doc.y;
-  doc.rect(ML, startY, PW, 24).fill("#e8f5f4");
+  doc.rect(ML, startY, PW, 24).fill("#eaf7e8");
   doc
     .fillColor(TEAL)
     .font("Helvetica-Bold")

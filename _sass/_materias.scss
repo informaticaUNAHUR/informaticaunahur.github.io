@@ -1,38 +1,10 @@
 .materias-listado {
-  --ml-accent: #4db6ad;
-  --ml-accent-dark: #1a6b66;
-  --ml-surface: #e8f5f4;
-
-  .ml-hero {
-    background-color: var(--ml-surface);
-    border-bottom: 1px solid #d8eeec;
-  }
-
-  .ml-home-link {
-    color: var(--ml-accent-dark) !important;
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-
-  .ml-title {
-    color: #172b4d;
-    font-size: clamp(2rem, 4.5vw, 3.25rem);
-    font-weight: 700;
-    line-height: 1.1;
-  }
-
-  .ml-title::after {
-    content: "";
-    display: block;
-    width: 3.25rem;
-    height: 0.22rem;
-    margin-top: 0.75rem;
-    border-radius: 999px;
-    background-color: var(--ml-accent);
-  }
+  --ml-accent: var(--brand-primary, #3c932f);
+  --ml-accent-dark: var(--brand-primary-deep, #3c932f);
+  --ml-surface: var(--brand-primary-soft, #eaf7e8);
 
   .ml-summary {
-    border: 1px solid #c5e4e1 !important;
+    border: 1px solid #cfe8c8 !important;
     border-radius: 0.75rem;
     background-color: rgba(255, 255, 255, 0.42);
   }
@@ -60,7 +32,7 @@
 
   .ml-search-section {
     background-color: #fff;
-    border-color: #e1eceb !important;
+    border-color: #e3ece2 !important;
   }
 
   .ml-search-field {
@@ -88,7 +60,7 @@
   .ml-search-input {
     min-height: 3rem;
     padding-left: 2.9rem;
-    border: 1px solid #c5e4e1;
+    border: 1px solid #cfe8c8;
     border-radius: 0.65rem;
     color: #243b43;
   }
@@ -103,7 +75,7 @@
 
   .ml-search-input:focus {
     border-color: var(--ml-accent);
-    box-shadow: 0 0 0 0.2rem rgba(77, 182, 173, 0.18);
+    box-shadow: 0 0 0 0.2rem rgba(60, 147, 47, 0.18);
   }
 
   .ml-search-results {
@@ -114,7 +86,7 @@
     left: 0;
     max-height: 18rem;
     overflow-y: auto;
-    border: 1px solid #dceeed;
+    border: 1px solid #dcefd8;
     border-top: 0;
     border-radius: 0 0 0.65rem 0.65rem;
     background-color: #fff;
@@ -126,7 +98,7 @@
   }
 
   .ml-search-results li {
-    border-bottom: 1px solid #edf3f2;
+    border-bottom: 1px solid #eef7ea;
     list-style: none;
   }
 
@@ -179,7 +151,7 @@
 
   .ml-active-chip {
     padding: 0.4rem 0.7rem;
-    border: 1px solid #c5e4e1;
+    border: 1px solid #cfe8c8;
     background-color: var(--ml-surface);
     color: var(--ml-accent-dark);
     cursor: pointer;
@@ -190,9 +162,9 @@
 
   .ml-filter-panel {
     padding: 1rem 1.25rem;
-    border: 1px solid #c5e4e1;
+    border: 1px solid #cfe8c8;
     border-radius: 0.75rem;
-    background-color: #f8fffe;
+    background-color: #f6fbf4;
   }
 
   .ml-filter-label {
@@ -204,7 +176,7 @@
   }
 
   .ml-filter-divider {
-    border-color: #dceeed;
+    border-color: #dcefd8;
     opacity: 1;
   }
 
@@ -254,7 +226,7 @@
     min-height: 4.5rem;
     margin: 0;
     padding: 0.85rem;
-    border: 1px solid #dceeed;
+    border: 1px solid #dcefd8;
     border-radius: 0.75rem;
     background-color: #fff;
     color: #243b43;
@@ -265,7 +237,7 @@
   .materia-item:hover {
     transform: translateY(-2px);
     border-color: var(--ml-accent);
-    box-shadow: 0 0.35rem 1rem rgba(26, 107, 102, 0.1);
+    box-shadow: 0 0.35rem 1rem rgba(60, 147, 47, 0.1);
     color: #243b43;
   }
 
@@ -312,14 +284,14 @@
   }
 
   .badge-carrera {
-    border: 1px solid #c5e4e1;
+    border: 1px solid #cfe8c8;
     background-color: var(--ml-surface);
     color: var(--ml-accent-dark);
   }
 
   .badge-plan-vigente {
-    background-color: #d4f5e9;
-    color: #1a6645;
+    background-color: #dcf0d6;
+    color: #3c932f;
   }
 
   .badge-plan-anterior {
@@ -332,19 +304,6 @@
   }
 
   @media (max-width: 575.98px) {
-    .ml-hero {
-      padding-top: 1.25rem !important;
-      padding-bottom: 1.25rem !important;
-    }
-
-    .ml-home-link {
-      margin-bottom: 0.75rem !important;
-    }
-
-    .ml-title {
-      font-size: clamp(1.9rem, 8vw, 2.5rem);
-    }
-
     .ml-summary .card-body {
       padding: 1rem !important;
     }
@@ -427,15 +386,6 @@
   }
 
   @media (min-width: 576px) and (max-width: 991.98px) {
-    .ml-hero {
-      padding-top: 1.75rem !important;
-      padding-bottom: 1.75rem !important;
-    }
-
-    .ml-title {
-      font-size: clamp(2.1rem, 5vw, 2.8rem);
-    }
-
     .ml-filter-panel {
       padding: 1rem 1.1rem;
     }

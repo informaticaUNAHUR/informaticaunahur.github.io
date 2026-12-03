@@ -5,16 +5,14 @@ permalink: /carreras/
 ---
 
 <div class="carreras-listado">
-  <!-- Hero (franja con fondo, igual que el detalle de carrera) -->
-  <div class="cl-hero px-3 px-md-5 py-5">
+  <!-- Hero (cabecera común: _sass/_page-hero.scss) -->
+  <div class="page-hero px-3 px-md-5">
     <div class="container-fluid">
-      <div class="section-heading mb-0">
-        {% assign partes_titulo = page.title | split: " de " %}
-        <h1 class="cl-titulo fw-bold mb-0">
-          {{ partes_titulo[0] }}{% if partes_titulo.size > 1 %} <span class="cl-titulo-acento">de {{ partes_titulo[1] }}</span>{% endif %}
-        </h1>
-        <div class="line-dec mt-4"></div>
-      </div>
+      {% assign partes_titulo = page.title | split: " de " %}
+      <h1 class="page-hero__titulo">
+        {{ partes_titulo[0] }}{% if partes_titulo.size > 1 %} <span class="page-hero__acento">de {{ partes_titulo[1] }}</span>{% endif %}
+      </h1>
+      <div class="page-hero__linea"></div>
     </div>
   </div>
 
@@ -58,7 +56,7 @@ permalink: /carreras/
           </p>
           {% endif %}
           <a href="{{ carrera.url | relative_url }}"
-             class="cl-btn-ver btn rounded-3 d-inline-flex align-items-center gap-2 px-4 py-2 fw-semibold mt-auto">
+             class="btn-primario mt-auto">
             Ver más <i class="fa fa-arrow-right" aria-hidden="true"></i>
           </a>
         </div>

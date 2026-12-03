@@ -6,15 +6,22 @@ permalink: /horarios/
 
 {% assign h = site.data.horarios %}
 
-<div class="horarios-pagina py-5 px-3 px-md-5">
-  <div class="container-fluid">
+<div class="horarios-pagina">
 
-  <!-- Hero -->
-  <div class="section-heading mb-5">
-    <p class="hr-eyebrow text-uppercase mb-2">{{ page.title }}</p>
-    <h1 class="fw-bold mb-0">{{ h.titulo }}</h1>
-    <div class="line-dec mt-4"></div>
+  <!-- Hero (cabecera común: _sass/_page-hero.scss) -->
+  <div class="page-hero px-3 px-md-5">
+    <div class="container-fluid">
+      {% assign partes_titulo = h.titulo | split: " de " %}
+      {% assign acento_titulo = h.titulo | remove_first: partes_titulo[0] | strip %}
+      <h1 class="page-hero__titulo">
+        {{ partes_titulo[0] }}{% if partes_titulo.size > 1 %} <span class="page-hero__acento">{{ acento_titulo }}</span>{% endif %}
+      </h1>
+      <div class="page-hero__linea"></div>
+    </div>
   </div>
+
+  <div class="py-5 px-3 px-md-5">
+  <div class="container-fluid">
 
   <!-- Fechas importantes -->
   {% assign cuatrimestres = "cuatrimestre_1,cuatrimestre_2" | split: "," %}
@@ -63,7 +70,7 @@ permalink: /horarios/
       <div class="hr-linea flex-grow-1 d-none d-lg-block"></div>
       {% if h.sheets_direct_url %}
       <a href="{{ h.sheets_direct_url }}" target="_blank" rel="noopener noreferrer"
-         class="hr-btn-sheets btn rounded-3 d-none d-lg-inline-flex align-items-center gap-2 px-4 py-2 fw-bold flex-shrink-0">
+         class="btn-primario d-none d-lg-inline-flex flex-shrink-0">
         <i class="fa fa-external-link" aria-hidden="true"></i>
         Abrir en Google Sheets
       </a>
@@ -85,7 +92,7 @@ permalink: /horarios/
     {% if h.sheets_direct_url %}
     <!-- En mobile el botón va debajo, a todo el ancho -->
     <a href="{{ h.sheets_direct_url }}" target="_blank" rel="noopener noreferrer"
-       class="hr-btn-sheets btn rounded-3 d-flex d-lg-none justify-content-center align-items-center gap-2 py-2 fw-bold mt-3">
+       class="btn-primario d-flex d-lg-none mt-3">
       <i class="fa fa-external-link" aria-hidden="true"></i>
       Abrir en Google Sheets
     </a>
@@ -111,4 +118,5 @@ permalink: /horarios/
   </aside>
 
   </div>
+</div>
 </div>

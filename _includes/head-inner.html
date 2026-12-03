@@ -11,8 +11,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="shortcut icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
-  <link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
+  <link rel="shortcut icon" href="{{ '/assets/img/favicon.png' | relative_url }}?v=2">
+  <link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}?v=2">
+
+  <!-- Design tokens (fuente única de color/tipografía/UI) -->
+  <link rel="stylesheet" href="{{ '/assets/css/site-tokens.css' | relative_url }}">
 
   <!-- CSS páginas interiores (cargado primero para que Bootstrap/templatemo lo pisen) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/the-grid-flexbox@2.0.1/css/the-grid.min.css">
@@ -26,10 +29,10 @@
   <link rel="stylesheet" href="{{ '/assets/css/animated.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site-header.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site-footer.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site-botones.css' | relative_url }}">
   {% if page.carousel %}
   <link rel="stylesheet" href="{{ '/assets/css/owl.css' | relative_url }}">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/site-header.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site-contacto.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site-creditos.css' | relative_url }}">
 

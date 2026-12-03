@@ -8,35 +8,44 @@ permalink: /creditos/
 {% assign anterior = credits.botones | first %}
 
 <section class="site-creditos" aria-labelledby="creditos-title">
-  <div class="site-creditos__container">
+  <div class="page-hero px-3 px-md-5">
+    <div class="container-fluid">
+      <div class="site-creditos__hero">
+        <div class="site-creditos__hero-copy">
+          <p class="site-creditos__kicker">{{ credits.subtitulo | default: "CRÉDITOS" }}</p>
+          {% assign titulo_creditos = credits.titulo | default: "Nuevo sistema de créditos SACAU" %}
+          {% assign partes_titulo = titulo_creditos | split: " de " %}
+          {% assign acento_titulo = titulo_creditos | remove_first: partes_titulo[0] | strip %}
+          <h1 id="creditos-title" class="site-creditos__title">
+            {{ partes_titulo[0] }}{% if partes_titulo.size > 1 %} <span class="page-hero__acento">{{ acento_titulo }}</span>{% endif %}
+          </h1>
+          <div class="page-hero__linea" aria-hidden="true"></div>
+          {% if credits.parrafo %}
+          <p class="site-creditos__lead">{{ credits.parrafo }}</p>
+          {% endif %}
+        </div>
 
-    <div class="site-creditos__hero">
-      <div class="site-creditos__hero-copy">
-        <p class="site-creditos__kicker">{{ credits.subtitulo | default: "CRÉDITOS" }}</p>
-        <h1 id="creditos-title" class="site-creditos__title">{{ credits.titulo | default: "Nuevo sistema de créditos SACAU" }}</h1>
-        {% if credits.parrafo %}
-        <p class="site-creditos__lead">{{ credits.parrafo }}</p>
-        {% endif %}
-        <hr class="site-creditos__rule" aria-hidden="true">
-      </div>
-
-      <div class="site-creditos__stats" aria-label="Resumen de créditos">
-        <article class="site-creditos__stat">
-          <div class="site-creditos__stat-icon" aria-hidden="true"><i class="fa fa-graduation-cap"></i></div>
-          <p class="site-creditos__stat-value">30 Créditos</p>
-          <p class="site-creditos__stat-label">Licenciaturas</p>
-        </article>
-        <article class="site-creditos__stat">
-          <div class="site-creditos__stat-icon" aria-hidden="true"><i class="fa fa-cog"></i></div>
-          <p class="site-creditos__stat-value">12 Créditos</p>
-          <p class="site-creditos__stat-label">Tecnicaturas</p>
-        </article>
-        <article class="site-creditos__stat">
-          <div class="site-creditos__stat-icon" aria-hidden="true"><i class="fa fa-clock-o"></i></div>
-          <p class="site-creditos__stat-value">1 Crédito = 25 horas</p>
-        </article>
+        <div class="site-creditos__stats" aria-label="Resumen de créditos">
+          <article class="site-creditos__stat">
+            <div class="site-creditos__stat-icon" aria-hidden="true"><i class="fa fa-graduation-cap"></i></div>
+            <p class="site-creditos__stat-value">30 Créditos</p>
+            <p class="site-creditos__stat-label">Licenciaturas</p>
+          </article>
+          <article class="site-creditos__stat">
+            <div class="site-creditos__stat-icon" aria-hidden="true"><i class="fa fa-cog"></i></div>
+            <p class="site-creditos__stat-value">12 Créditos</p>
+            <p class="site-creditos__stat-label">Tecnicaturas</p>
+          </article>
+          <article class="site-creditos__stat">
+            <div class="site-creditos__stat-icon" aria-hidden="true"><i class="fa fa-clock-o"></i></div>
+            <p class="site-creditos__stat-value">1 Crédito = 25 horas</p>
+          </article>
+        </div>
       </div>
     </div>
+  </div>
+
+  <div class="site-creditos__container">
 
     <div class="site-creditos__cta-grid">
       <article class="site-creditos__card">
@@ -56,7 +65,7 @@ permalink: /creditos/
                 {% assign planilla_url = planilla_url | relative_url %}
               {% endif %}
             {% endunless %}
-            <a class="site-creditos__btn site-creditos__btn--solid site-creditos__btn--block" href="{{ planilla_url }}"{% if credits.planilla.externo %} target="_blank" rel="noopener noreferrer"{% endif %}>
+            <a class="site-creditos__btn site-creditos__btn--block btn-primario" href="{{ planilla_url }}"{% if credits.planilla.externo %} target="_blank" rel="noopener noreferrer"{% endif %}>
               Abrir catálogo <span aria-hidden="true">↗</span>
             </a>
           {% endif %}
@@ -109,16 +118,17 @@ permalink: /creditos/
       </article>
     </section>
 
-    <div class="site-creditos__footer-cta">
+    <!-- Mismo formato que la card de arriba (cta-grid): ícono | texto | botón -->
+    <div class="site-creditos__footer-cta site-creditos__cta-grid">
       <article class="site-creditos__card">
         <div class="site-creditos__card-head">
           <div class="site-creditos__card-icon" aria-hidden="true"><i class="fa fa-file-text-o"></i></div>
           <div>
             <h2 class="site-creditos__card-title">Sistema de créditos anterior</h2>
             <p class="site-creditos__card-kicker">Vigente hasta primer cuatrimestre 2026.</p>
+            <p class="site-creditos__card-text">Si necesitás consultar el plan anterior, podés acceder al sistema de créditos vigente hasta el primer cuatrimestre de 2026.</p>
           </div>
         </div>
-        <p class="site-creditos__card-text">Si necesitás consultar el plan anterior, podés acceder al sistema de créditos vigente hasta el primer cuatrimestre de 2026.</p>
         <div class="site-creditos__card-actions site-creditos__card-actions--end">
           {% if anterior %}
             {% assign anterior_url = anterior.url %}
@@ -128,11 +138,11 @@ permalink: /creditos/
                 {% assign anterior_url = anterior_url | relative_url %}
               {% endif %}
             {% endunless %}
-            <a class="site-creditos__btn site-creditos__btn--ghost" href="{{ anterior_url }}"{% if anterior.externo %} target="_blank" rel="noopener noreferrer"{% endif %}>
+            <a class="site-creditos__btn btn-secundario" href="{{ anterior_url }}"{% if anterior.externo %} target="_blank" rel="noopener noreferrer"{% endif %}>
               {{ anterior.texto | default: "Sistema de créditos anterior" }} <span aria-hidden="true">→</span>
             </a>
           {% else %}
-            <a class="site-creditos__btn site-creditos__btn--ghost" href="{{ '/catalogo-creditos/' | relative_url }}">Sistema de créditos anterior <span aria-hidden="true">→</span></a>
+            <a class="site-creditos__btn btn-secundario" href="{{ '/catalogo-creditos/' | relative_url }}">Sistema de créditos anterior <span aria-hidden="true">→</span></a>
           {% endif %}
         </div>
       </article>
