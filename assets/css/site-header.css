@@ -148,8 +148,13 @@
    Mobile / tablet
    ========================================================================== */
 @media (max-width: 991.98px) {
+  /* Alto fijo por padding (10 + 44 + 10 = 64px), no por min-height:
+     con min-height el logo queda centrado con el menú cerrado y salta
+     hacia arriba al abrirlo, porque el alto sobrante desaparece. */
   .site-header .navbar {
-    min-height: 64px;
+    min-height: 0;
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
 
   .site-header .site-brand img {
@@ -196,6 +201,12 @@
 
 /* Celulares angostos: logo + "Informática" + menú tienen que entrar en una línea */
 @media (max-width: 379.98px) {
+  /* Logo más chico: más padding para mantener los 64px */
+  .site-header .navbar {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
   .site-header .site-brand img {
     max-height: 36px;
   }
