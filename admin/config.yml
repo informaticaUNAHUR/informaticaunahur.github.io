@@ -159,7 +159,23 @@ collections:
       - { label: "Subtítulo", name: "subtitulo", widget: "string" }
       - { label: "Descripción", name: "descripcion", widget: "text" }
       - { label: "Imagen", name: "imagen", widget: "image", required: false }
-      - { label: "URL del botón", name: "boton_url", widget: "string" }
+      - {
+          label: "Proyecto relacionado (opcional)",
+          name: "proyecto_relacionado",
+          widget: "relation",
+          collection: "proyectos",
+          search_fields: ["nombre"],
+          value_field: "nombre",
+          display_fields: ["nombre"],
+          required: false,
+          hint: "Si seleccionás un proyecto, el botón llevará a su página. Dejalo vacío para usar la URL del botón.",
+        }
+      - {
+          label: "URL del botón",
+          name: "boton_url",
+          widget: "string",
+          required: false,
+        }
       - { label: "Texto del botón", name: "boton_texto", widget: "string" }
       - {
           label: "Texto del segundo botón",

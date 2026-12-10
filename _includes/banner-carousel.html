@@ -182,6 +182,7 @@ default: "100px" %}
           aria-label="{{ include.aria_label | escape }}"
         >
           {% for banner in banners_activos %}
+          {% assign nov_banner = nil %} {% assign proyecto_banner = nil %}
           <div
             class="item"
             role="group"
@@ -212,8 +213,12 @@ default: "100px" %}
                   {% if banner.novedad_relacionada %} {% assign nov_banner =
                   site.novedades | where: "title", banner.novedad_relacionada |
                   first %} {% endif %} {% assign btn_url = banner.boton_url |
-                  default: "#portfolio" %} {% if nov_banner %}{% assign btn_url
-                  = nov_banner.url %}{% endif %} {% assign btn_secundario_url =
+                  default: "#portfolio" %} {% if banner.proyecto_relacionado %}
+                  {% assign proyecto_banner = site.proyectos | where: "nombre",
+                  banner.proyecto_relacionado | first %} {% endif %} {% if
+                  nov_banner %}{% assign btn_url = nov_banner.url %}{% endif %}
+                  {% if proyecto_banner %}{% assign btn_url =
+                  proyecto_banner.url %}{% endif %} {% assign btn_secundario_url =
                   banner.boton_secundario_url | default: "#portfolio" %}
                   <div class="scroll-to-section">
                     <div
@@ -254,7 +259,8 @@ default: "100px" %}
                       {% endif %} {% endif %}
                     </div>
                   </div>
-                  {% assign nov_banner = nil %} {% endif %}
+                  {% assign nov_banner = nil %} {% assign proyecto_banner = nil
+                  %} {% endif %}
                 </div>
               </div>
               <div class="col-12 col-md-6 col-lg-6 banner-media">
