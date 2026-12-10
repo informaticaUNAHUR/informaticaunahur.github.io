@@ -41,8 +41,8 @@ padding_top_small="30px" padding_top_mobile="30px" %}
     <div style="width: 60px; height: 3px; background: #3c932f"></div>
   </div>
 
-  {% assign proyectos = site.proyectos | sort: "nombre" %} {% if proyectos.size
-  > 0 %}
+  {% assign proyectos = site.proyectos | sort: "fecha" %} {% if proyectos.size >
+  0 %}
   <div class="row g-2 mb-4" id="pf-filtros">
     <div class="col-12 col-md-6 col-xl-4">
       <label class="pf-label" for="pf-filtro-nombre">Buscar por nombre</label>
@@ -121,13 +121,6 @@ padding_top_small="30px" padding_top_mobile="30px" %}
   </div>
 
   <div class="row g-2 mb-4">
-    <div class="col-6 col-md-3 col-xl-2">
-      <label class="pf-label" for="pf-orden">Ordenar por</label>
-      <select id="pf-orden" class="form-select" aria-label="Ordenar por">
-        <option value="nombre">Nombre</option>
-        <option value="fecha">Fecha</option>
-      </select>
-    </div>
     <div class="col-6 col-md-4 col-xl-3 d-flex align-items-end ms-3">
       <button type="button" id="pf-reset" class="btn-primario">
         <i class="fa fa-undo" aria-hidden="true"></i> Reiniciar filtros
@@ -195,7 +188,6 @@ padding_top_small="30px" padding_top_mobile="30px" %}
       document.querySelectorAll(".pf-seccion"),
     );
     const sinResultados = document.getElementById("pf-sin-resultados");
-    const orden = document.getElementById("pf-orden");
 
     function normalizar(texto) {
       return (texto || "")
@@ -211,16 +203,6 @@ padding_top_small="30px" padding_top_mobile="30px" %}
       const filtros = {};
       selects.forEach((select) => {
         filtros[select.id.replace("pf-filtro-", "")] = select.value;
-      });
-
-      cards.sort((a, b) => {
-        if (orden.value == "nombre") {
-          return normalizar(a.dataset.nombre).localeCompare(
-            normalizar(b.dataset.nombre),
-            "es",
-          );
-        }
-        return new Date(a.dataset.fecha) - new Date(b.dataset.fecha);
       });
 
       cards.forEach((card) => {
