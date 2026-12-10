@@ -144,6 +144,62 @@
   margin-bottom: 56px;
 }
 
+/* Catálogo ACA: título + línea + botón y sheet embebido (mismo patrón que /horarios/).
+   Centrado con ancho tope (como .hr-seccion-planilla, 1300px), más angosto porque la hoja
+   tiene solo 5 columnas. Si se agregan columnas en Google Sheets, ajustar este valor. */
+.site-creditos__catalogo {
+  max-width: 1100px;
+  margin: 0 auto 56px;
+}
+
+.site-creditos__catalogo-head {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.site-creditos__catalogo-title {
+  margin: 0;
+  color: var(--cr-navy);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.site-creditos__catalogo-bajada {
+  margin: 6px 0 0;
+  color: var(--cr-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.site-creditos__catalogo-linea {
+  flex: 1 1 40px;
+  height: 2px;
+  background-color: var(--cr-accent);
+  opacity: .4;
+}
+
+/* Alto ajustado al contenido real de la hoja (~20 filas) */
+.site-creditos__planilla {
+  border: 1.5px solid var(--cr-accent);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(60, 147, 47, .12);
+}
+
+.site-creditos__iframe {
+  display: block;
+  width: 100%;
+  height: 490px;
+  border: 0;
+}
+
+@media (max-width: 767.98px) {
+  .site-creditos__iframe { height: 480px; }
+}
+
 .site-creditos__cta-grid .site-creditos__card {
   width: 100%;
   max-width: none;

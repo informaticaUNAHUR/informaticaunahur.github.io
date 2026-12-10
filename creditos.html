@@ -47,31 +47,58 @@ permalink: /creditos/
 
   <div class="site-creditos__container">
 
-    <div class="site-creditos__cta-grid">
-      <article class="site-creditos__card">
-        <div class="site-creditos__card-head">
-          <div class="site-creditos__card-icon" aria-hidden="true"><i class="fa fa-book"></i></div>
-          <div>
-            <h2 class="site-creditos__card-title">Nuevo catálogo: ACA Experiencias Formativas</h2>
-            <p class="site-creditos__card-text">{{ credits.texto_previo_planilla | default: "Accedé al catálogo completo de experiencias formativas en formato de Google Sheet." }}</p>
-          </div>
-        </div>
-        <div class="site-creditos__card-actions">
-          {% if credits.planilla and credits.planilla.url %}
-            {% assign planilla_url = credits.planilla.url %}
-            {% unless credits.planilla.externo %}
-              {% if planilla_url contains '://' or planilla_url contains '#' or planilla_url contains 'mailto:' or planilla_url contains 'tel:' %}
-              {% else %}
-                {% assign planilla_url = planilla_url | relative_url %}
-              {% endif %}
-            {% endunless %}
-            <a class="site-creditos__btn site-creditos__btn--block btn-primario" href="{{ planilla_url }}"{% if credits.planilla.externo %} target="_blank" rel="noopener noreferrer"{% endif %}>
-              Abrir catálogo <span aria-hidden="true">↗</span>
-            </a>
+    <!-- Catálogo ACA: título de sección + botón + sheet embebido (mismo patrón que /horarios/).
+         La URL de preview se arma con el ID de la planilla, así Decap sigue editando solo planilla.url -->
+    {% assign planilla_url = credits.planilla.url %}
+    {% unless credits.planilla.externo %}
+      {% if planilla_url contains '://' or planilla_url contains '#' or planilla_url contains 'mailto:' or planilla_url contains 'tel:' %}
+      {% elsif planilla_url %}
+        {% assign planilla_url = planilla_url | relative_url %}
+      {% endif %}
+    {% endunless %}
+    {% assign catalogo_embed = credits.planilla.embed_url %}
+    {% if catalogo_embed == nil and planilla_url contains 'docs.google.com/spreadsheets/d/' %}
+      {% assign catalogo_id = planilla_url | split: '/d/' | last | split: '/' | first | split: '?' | first %}
+      {% assign catalogo_embed = 'https://docs.google.com/spreadsheets/d/' | append: catalogo_id | append: '/preview' %}
+    {% endif %}
+
+    <section class="site-creditos__catalogo" aria-labelledby="catalogo-title">
+      <div class="site-creditos__catalogo-head">
+        <div class="site-creditos__catalogo-copy">
+          <h2 id="catalogo-title" class="site-creditos__catalogo-title">Nuevo catálogo: ACA Experiencias Formativas</h2>
+          {% if credits.texto_previo_planilla %}
+          <p class="site-creditos__catalogo-bajada">{{ credits.texto_previo_planilla }}</p>
           {% endif %}
         </div>
-      </article>
-    </div>
+        <div class="site-creditos__catalogo-linea d-none d-lg-block" aria-hidden="true"></div>
+        {% if planilla_url %}
+        <a class="btn-primario d-none d-lg-inline-flex flex-shrink-0" href="{{ planilla_url }}"{% if credits.planilla.externo %} target="_blank" rel="noopener noreferrer"{% endif %}>
+          <i class="fa fa-external-link" aria-hidden="true"></i>
+          Ver en Google Sheets
+        </a>
+        {% endif %}
+      </div>
+
+      {% if catalogo_embed %}
+      <div class="site-creditos__planilla">
+        <iframe
+          src="{{ catalogo_embed }}"
+          title="Catálogo de créditos ACA – Experiencias Formativas"
+          class="site-creditos__iframe"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </div>
+      {% endif %}
+
+      {% if planilla_url %}
+      <!-- En mobile el botón va debajo, a todo el ancho -->
+      <a class="btn-primario d-flex d-lg-none mt-3" href="{{ planilla_url }}"{% if credits.planilla.externo %} target="_blank" rel="noopener noreferrer"{% endif %}>
+        <i class="fa fa-external-link" aria-hidden="true"></i>
+        Ver en Google Sheets
+      </a>
+      {% endif %}
+    </section>
 
     <section class="site-creditos__section" aria-labelledby="sacau-title">
       <hr class="site-creditos__divider" aria-hidden="true">
