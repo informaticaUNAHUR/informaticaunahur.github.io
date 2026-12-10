@@ -269,14 +269,6 @@ padding_top_small="30px" padding_top_mobile="30px" %}
     selects.forEach(function (select) {
       select.addEventListener("change", aplicar);
     });
-    orden.addEventListener("change", () => {
-      aplicar();
-      const destino =
-        secciones.find((seccion) => !seccion.hidden) ||
-        document.getElementById("portfolio");
-      const y = destino.getBoundingClientRect().top + window.scrollY - 90;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    });
 
     document.getElementById("pf-reset").addEventListener("click", () => {
       inputNombre.value = "";
