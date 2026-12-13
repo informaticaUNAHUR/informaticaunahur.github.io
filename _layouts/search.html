@@ -26,7 +26,7 @@ layout: default
             <div class="row g-3 align-items-center">
               <div class="col-6">
                 <div class="ml-stat d-flex align-items-center gap-3">
-                  <span class="ml-stat-icon d-none d-sm-inline-flex align-items-center justify-content-center" aria-hidden="true">
+                  <span class="ml-stat-icon d-inline-flex align-items-center justify-content-center" aria-hidden="true">
                     <i class="fa fa-book"></i>
                   </span>
                   <div>
@@ -37,7 +37,7 @@ layout: default
           </div>
               <div class="col-6">
                 <div class="ml-stat d-flex align-items-center gap-3">
-                  <span class="ml-stat-icon d-none d-sm-inline-flex align-items-center justify-content-center" aria-hidden="true">
+                  <span class="ml-stat-icon d-inline-flex align-items-center justify-content-center" aria-hidden="true">
                     <i class="fa fa-graduation-cap"></i>
                   </span>
                   <div>
@@ -122,7 +122,6 @@ layout: default
             {% endif %}
           {% endfor %}
           </div>
-        <p id="aviso-carrera" class="ml-career-notice mb-0"></p>
           </div>
           </div>
           </div>
@@ -166,7 +165,15 @@ layout: default
                   {% for carrera in site.carreras %}
                     {% if carrera.cuatrimestres.size > 0 %}
                       {% if carreras_slugs_array contains carrera.slug %}
-                        <span class="badge-carrera">{{ carrera.nombre_corto | default: carrera.title | escape }}</span>
+                        {% assign carrera_plan = "anterior" %}
+                        {% if carrera.vigente or carrera.estado == "vigente" %}
+                          {% assign carrera_plan = "vigente" %}
+                        {% elsif carrera.proxima or carrera.estado == "proxima" %}
+                          {% assign carrera_plan = "proxima" %}
+                        {% endif %}
+                        {% if carrera_plan == plan_calculado %}
+                          <span class="badge-carrera">{{ carrera.nombre_corto | default: carrera.title | escape }}</span>
+                        {% endif %}
                       {% endif %}
                     {% endif %}
                   {% endfor %}
@@ -229,18 +236,47 @@ layout: default
     return (dc || "").split(" ").indexOf(slug) !== -1;
   }
 
+  // Oculta las carreras que no corresponden al plan seleccionado.
+  function actualizarOpcionesCarrera() {
+    let plan = filtroActual.plan;
+
+    document.querySelectorAll(".filtro-carrera-btn").forEach(function (btn) {
+      let slug = btn.getAttribute("data-carrera");
+      if (!slug) return; // Botón "Todas"
+      let disponible =
+        plan === "todos" || btn.getAttribute("data-estado") === plan;
+      btn.style.display = disponible ? "" : "none";
+      if (disponible) {
+        btn.removeAttribute("aria-hidden");
+      } else {
+        btn.setAttribute("aria-hidden", "true");
+      }
+    });
+
+    // Si la carrera elegida no corresponde al plan, vuelve a "Todas".
+    if (plan !== "todos" && filtroActual.carrera !== "todas") {
+      let actual = document.getElementById(
+        "btn-carrera-" + filtroActual.carrera,
+      );
+      if (actual && actual.getAttribute("data-estado") !== plan) {
+        filtroActual.carrera = "todas";
+      }
+    }
+  }
+
   function filtrarMaterias(tipo, valor) {
     filtroActual[tipo] = valor;
 
     if (tipo === "plan") {
-      document.querySelectorAll(".filtro-btn").forEach(function (btn) {
-        setEstado(btn, btn.id === "btn-plan-" + valor);
-      });
-    } else {
-      document.querySelectorAll(".filtro-carrera-btn").forEach(function (btn) {
-        setEstado(btn, btn.id === "btn-carrera-" + valor);
-      });
+      actualizarOpcionesCarrera();
     }
+
+    document.querySelectorAll(".filtro-btn").forEach(function (btn) {
+      setEstado(btn, btn.id === "btn-plan-" + filtroActual.plan);
+    });
+    document.querySelectorAll(".filtro-carrera-btn").forEach(function (btn) {
+      setEstado(btn, btn.id === "btn-carrera-" + filtroActual.carrera);
+    });
 
     let items = document.querySelectorAll(".materia-item");
     items.forEach(function (item) {
@@ -306,27 +342,10 @@ layout: default
     const activos = (labelPlan ? 1 : 0) + (labelCarrera ? 1 : 0);
     badge.style.display = activos > 0 ? "" : "none";
     badge.textContent = activos;
-
-    const aviso = document.getElementById("aviso-carrera");
-    const btnCarrera = document.getElementById(
-      "btn-carrera-" + filtroActual.carrera,
-    );
-    const estado = btnCarrera ? btnCarrera.getAttribute("data-estado") : null;
-    if (estado && estado !== "vigente") {
-      const label = LABELS_CARRERA[filtroActual.carrera] || "";
-      aviso.textContent =
-        estado === "proxima"
-          ? "«" +
-            label +
-            "» aún no está vigente: es una carrera próxima a comenzar."
-          : "«" + label + "» no está vigente: corresponde a un plan anterior.";
-      aviso.style.display = "";
-    } else {
-      aviso.style.display = "none";
-    }
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    actualizarOpcionesCarrera();
     actualizarContador();
     actualizarChips();
   });

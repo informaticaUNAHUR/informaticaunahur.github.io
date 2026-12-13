@@ -26,6 +26,7 @@
   }
 
   .md-relations,
+  .md-careers,
   .md-related-plans {
     row-gap: 0.5rem;
   }
@@ -42,14 +43,17 @@
   }
 
   .md-badge-career {
-    background-color: var(--md-accent-dark);
-    color: #fff;
-  }
-
-  .md-badge-current {
     background-color: var(--md-surface);
     border-color: var(--md-accent);
     color: var(--md-accent-dark);
+  }
+
+  .md-badge-current {
+    background-color: var(--md-accent-dark);
+    border-color: var(--md-accent-dark);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 1px 3px rgba(26, 25, 27, 0.2);
   }
 
   .md-badge-previous {
@@ -79,6 +83,28 @@
     border-radius: 0.75rem;
   }
 
+  .md-fact {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .md-fact-icon {
+    flex: 0 0 2.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background-color: var(--md-accent-dark);
+    color: #fff;
+    font-size: 1rem;
+  }
+
+  .md-fact-body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   .md-fact-label {
     margin-bottom: 0.2rem;
     color: #5f6b70;
@@ -90,6 +116,32 @@
     font-size: 0.95rem;
     font-weight: 600;
     overflow-wrap: anywhere;
+  }
+
+  .md-program-link {
+    white-space: nowrap;
+  }
+
+  .md-content-heading {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .md-content-title {
+    margin: 0;
+    color: var(--brand-ink-deep, #0a1b54);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .md-content-linea {
+    flex: 1 1 2.5rem;
+    height: 2px;
+    background-color: var(--md-accent);
+    opacity: 0.4;
   }
 
   .md-content {
@@ -184,6 +236,22 @@
 
     .md-title {
       font-size: clamp(1.8rem, 8vw, 2.5rem);
+    }
+
+    .md-fact {
+      gap: 0.65rem;
+    }
+
+    .md-fact-icon {
+      flex-basis: 2.25rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      font-size: 0.9rem;
+    }
+
+    .md-content-heading {
+      gap: 1rem;
+      margin-bottom: 1rem;
     }
 
     .md-content {

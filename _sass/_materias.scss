@@ -192,17 +192,6 @@
     color: #fff;
   }
 
-  .ml-career-notice:not(:empty) {
-    margin-top: 0.75rem;
-    padding: 0.6rem 0.75rem;
-    border: 1px solid #ead9a6;
-    border-radius: 0.4rem;
-    background-color: #fff9e9;
-    color: #66521d;
-    font-size: 0.82rem;
-    line-height: 1.45;
-  }
-
   .ml-catalog {
     background-color: #fff;
   }
@@ -290,8 +279,11 @@
   }
 
   .badge-plan-vigente {
-    background-color: #dcf0d6;
-    color: #3c932f;
+    background-color: var(--ml-accent-dark);
+    border: 1px solid var(--ml-accent-dark);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 1px 3px rgba(26, 25, 27, 0.2);
   }
 
   .badge-plan-anterior {
@@ -321,6 +313,17 @@
       font-size: 1.25rem;
     }
 
+    .ml-stat {
+      gap: 0.5rem;
+    }
+
+    .ml-stat-icon {
+      flex-basis: 2.25rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      font-size: 0.9rem;
+    }
+
     .ml-search-section {
       padding-top: 1.25rem !important;
       padding-bottom: 1.25rem !important;
@@ -332,10 +335,6 @@
 
     .ml-filter-toggle {
       min-height: 2.5rem;
-    }
-
-    .ml-career-notice:not(:empty) {
-      overflow-wrap: anywhere;
     }
 
     .ml-catalog {
