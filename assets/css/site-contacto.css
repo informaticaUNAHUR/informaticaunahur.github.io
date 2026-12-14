@@ -194,6 +194,8 @@ a.site-contacto__item-value:focus {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 28px;
   background: linear-gradient(135deg, #5865f2 0%, #4752c4 100%);
   border-color: transparent;
   color: #fff;
@@ -216,7 +218,7 @@ a.site-contacto__item-value:focus {
 
 .site-contacto__discord-shape--br {
   right: -50px;
-  bottom: -60px;
+  bottom: 10px;
   width: 190px;
   height: 190px;
   background: rgba(255, 255, 255, 0.05);
@@ -233,7 +235,7 @@ a.site-contacto__item-value:focus {
   justify-content: center;
   width: 66px;
   height: 66px;
-  margin: 0 auto 20px;
+  margin: 0 auto 24px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.14);
 }
@@ -247,11 +249,12 @@ a.site-contacto__item-value:focus {
 .site-contacto__card--discord .site-contacto__card-title {
   color: #fff;
   font-size: 1.35rem;
+  margin-bottom: 14px;
 }
 
 .site-contacto__discord-text {
   max-width: 320px;
-  margin: 0 auto 28px;
+  margin: 0 auto 50px;
   color: rgba(255, 255, 255, 0.9);
   font-size: 0.9rem;
   font-weight: 400;
@@ -264,7 +267,7 @@ a.site-contacto__item-value:focus {
   justify-content: center;
   gap: 10px;
   align-self: center;
-  margin-top: auto;
+  margin-top: 0;
   padding: 12px 30px;
   border-radius: 50px;
   background: #fff;
@@ -470,7 +473,7 @@ a.site-contacto__item-value:focus {
   }
 
   .site-contacto__discord-text {
-    margin-bottom: 24px;
+    margin-bottom: 28px;
   }
 
   .site-contacto__docs {
