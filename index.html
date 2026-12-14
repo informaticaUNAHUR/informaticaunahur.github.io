@@ -353,10 +353,6 @@ padding_top_mobile="100px" %}
     transform: translateY(-3px);
     box-shadow: 0 8px 20px rgba(60, 147, 47, 0.2);
   }
-  .blog-card:focus-within {
-    outline: 2px solid #3c932f;
-    outline-offset: 3px;
-  }
   .blog-card-popup {
     display: flex;
     flex: 1;
@@ -370,7 +366,13 @@ padding_top_mobile="100px" %}
     text-align: left;
     cursor: pointer;
   }
+  .blog-card-popup:focus-visible {
+    outline: 2px solid #3c932f;
+    outline-offset: -2px;
+    border-radius: 12px;
+  }
   .blog-card-thumb {
+    position: relative;
     height: 180px;
     overflow: hidden;
     pointer-events: none;
@@ -381,6 +383,43 @@ padding_top_mobile="100px" %}
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+  .blog-card-thumb::after {
+    content: "Ver detalle";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: rgba(23, 43, 77, 0.45);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .blog-card:hover .blog-card-thumb img {
+    transform: scale(1.05);
+  }
+  .blog-card:hover .blog-card-thumb::after {
+    opacity: 1;
+  }
+  .blog-card:hover .blog-card-title {
+    color: #3c932f;
+  }
+
+  @media (hover: none) {
+    .blog-card-thumb::after {
+      opacity: 1;
+      inset: auto 12px 12px 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(23, 43, 77, 0.62);
+      font-size: 0.8rem;
+      justify-content: center;
+    }
   }
   .blog-card-body {
     flex: 1;
@@ -413,26 +452,28 @@ padding_top_mobile="100px" %}
     line-height: 1.65;
     margin: 0;
   }
-  .blog-card-cta {
-    margin-top: auto;
-    margin-right: 18px;
-    margin-bottom: 20px;
-    margin-left: 18px;
-    padding-top: 16px;
-    color: #3c932f;
-    font-size: 0.9rem;
-    text-decoration: none;
+
+  #blogModalContenido .btn-primario {
+    margin-top: 12px;
+    margin-bottom: 12px;
   }
-  .blog-card-cta:hover {
-    color: #3c932f;
+  #blogModalContenido h5 + p .btn-primario {
+    margin-top: 6px;
   }
 
   @media (max-width: 767px) {
     .blog-card-thumb { height: 140px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .blog-card { transition: none; }
+    .blog-card,
+    .blog-card-thumb img,
+    .blog-card-thumb::after {
+      transition: none;
+    }
     .blog-card:hover { transform: none; }
+    .blog-card:hover .blog-card-thumb img {
+      transform: none;
+    }
   }
   {% endif %}
 </style>
@@ -594,16 +635,7 @@ padding_top_mobile="100px" %}
               <p class="blog-card-desc">{{ item.descripcion }}</p>
             </div>
           </button>
-          {% if item.url and item.url != "#" %}
-          <a
-            class="blog-card-cta d-inline-flex align-items-center gap-2 fw-semibold"
-            href="{{ item.url | escape }}"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Ver más <i class="fa fa-arrow-right" aria-hidden="true"></i>
-          </a>
-          {% endif %}
+          {% comment %}Sin CTA en la vista previa: el card se abre con el modal y el acceso se muestra all?.{% endcomment %}
         </div>
       </div>
       {% endfor %}
