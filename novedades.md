@@ -15,6 +15,26 @@ permalink: /novedades/
     --nv-ink: var(--brand-ink, #172b4d);
     --nv-text: var(--text, #2d3436);
   }
+  /* Mismo borde, sombra y hover que .cl-card-vigente de Carreras */
+  .novedades-page .nv-card {
+    background-color: #fff;
+    border: 1px solid rgba(60,147,47,0.35);
+    box-shadow: 0 2px 10px rgba(60,147,47,0.1);
+    transition: box-shadow .2s ease, transform .2s ease;
+  }
+  .novedades-page .nv-card:hover {
+    box-shadow: 0 6px 20px rgba(60,147,47,0.25);
+    transform: translateY(-2px);
+  }
+  .novedades-page .nv-title-link {
+    color: var(--nv-ink);
+    text-decoration: none;
+  }
+  .novedades-page .nv-title-link:hover,
+  .novedades-page .nv-title-link:focus {
+    color: var(--nv-accent);
+    text-decoration: underline;
+  }
   .novedades-page .nv-badge {
     background: linear-gradient(135deg, var(--nv-accent) 0%, var(--nv-accent-dark) 100%);
     font-size: .75rem;
@@ -22,8 +42,8 @@ permalink: /novedades/
   }
   .novedades-page .nv-excerpt {
     font-family: "Poppins", sans-serif;
-    font-size: 0.75rem;
-    line-height: 1.9;
+    font-size: 0.875rem;
+    line-height: 1.7;
     color: var(--nv-text);
   }
   .novedades-page .nv-link {
@@ -32,54 +52,74 @@ permalink: /novedades/
     font-weight: 600;
   }
   .novedades-page .nv-card-col[hidden] { display: none !important; }
-  .novedades-page .pagination .page-link {
-    color: var(--nv-accent-dark);
-    background-color: #fff;
-    border-color: rgba(60,147,47,0.45);
+  /* Paginado: botones separados, mismo estilo que site-botones.css */
+  .novedades-page .pagination {
+    align-items: center;
+    gap: .5rem;
   }
-  .novedades-page .pagination .page-link:hover {
-    color: #3c932f;
-    background-color: rgba(60,147,47,0.12);
+  .novedades-page .pagination .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0 .75rem;
+    color: var(--nv-accent);
+    background-color: #fff;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm, 8px);
+    font-size: .9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .novedades-page .pagination .nv-page-nav .page-link {
+    padding: 0 1.25rem;
     border-color: var(--nv-accent);
   }
-  .novedades-page .pagination .page-link:focus {
-    color: var(--nv-accent-dark);
-    background-color: rgba(60,147,47,0.12);
-    box-shadow: 0 0 0 .25rem rgba(60,147,47,0.25);
+  .novedades-page .pagination button.page-link:hover {
+    background-color: var(--brand-primary-soft, #eaf7e8);
   }
-  .novedades-page .pagination .page-item.active .page-link {
+  .novedades-page .pagination .page-link:focus { box-shadow: none; }
+  .novedades-page .pagination .page-link:focus-visible {
+    outline: 3px solid rgba(60,147,47,0.45);
+    outline-offset: 2px;
+  }
+  .novedades-page .pagination .page-item.active .page-link,
+  .novedades-page .pagination .nv-page-nav:not(.disabled) .page-link:hover {
     color: #fff;
     background-color: var(--nv-accent);
-    border-color: var(--nv-accent);
   }
-  .novedades-page .pagination .page-item.disabled .page-link {
-    color: #9aa3a8;
-    background-color: #fff;
-    border-color: rgba(60,147,47,0.2);
-  }
+  .novedades-page .pagination .page-item.disabled .page-link { color: #9aa3a8; }
+  .novedades-page .pagination .nv-page-nav.disabled .page-link { border-color: var(--border, #e3ece2); }
   .novedades-page .nv-page-summary { display: none; }
-  .novedades-page .nv-page-summary .page-link { white-space: nowrap; }
+  /* En mobile: flecha, "Página X de Y", flecha */
   @media (max-width: 575.98px) {
     .novedades-page .nv-page-number-item,
-    .novedades-page .nv-page-ellipsis { display: none !important; }
+    .novedades-page .nv-page-ellipsis,
+    .novedades-page .nv-page-nav-text { display: none !important; }
     .novedades-page .nv-page-summary { display: list-item; }
+    .novedades-page .pagination .nv-page-nav .page-link { padding: 0; }
   }
 </style>
 {%- assign novedades = site.novedades | sort: "date" | reverse -%}
-<div class="novedades-page container-fluid py-5 px-3 px-md-5">
-<div class="row"><div class="col-12">
-<div class="d-flex align-items-center justify-content-between p-4 p-md-5 mb-5" style="background:rgba(60,147,47,0.12); border-radius:16px;">
-<div class="flex-grow-1">
-<span class="small fw-bold text-uppercase" style="color:#3c932f; letter-spacing:1.5px;">Actualidad</span>
-<h1 class="fw-bolder mt-2 mb-0" style="color:#172b4d;">Novedades UNAHUR</h1>
-<div class="line-dec my-3"></div>
-<p class="text-secondary mb-0">Enterate de las últimas noticias, eventos, inscripciones y todo lo que pasa en la comunidad de informática.</p>
+<div class="novedades-page">
+<!-- Hero (cabecera común: _sass/_page-hero.scss) -->
+<div class="page-hero px-3 px-md-5">
+<div class="container-fluid">
+<h1 class="page-hero__titulo">Novedades <span class="page-hero__acento">UNAHUR</span></h1>
+<div class="page-hero__linea"></div>
+<p class="page-hero__bajada">Enterate de las últimas noticias, eventos, inscripciones y todo lo que pasa en la comunidad de informática.</p>
 </div>
-<svg class="d-none d-md-block flex-shrink-0 ms-4" width="200" height="140" viewBox="0 0 200 140" fill="none" aria-hidden="true"><circle cx="100" cy="70" r="62" fill="#3c932f" opacity=".18"/><path d="M62 56l60-28v84L62 84z" fill="#3c932f"/><rect x="38" y="52" width="30" height="36" rx="6" fill="#3c932f"/><path d="M72 88l8 28a5 5 0 0 0 5 4h8a4 4 0 0 0 4-5l-6-26z" fill="#3c932f"/><path d="M140 46l16-8M142 70h20M140 94l16 8" stroke="#3c932f" stroke-width="5" stroke-linecap="round"/></svg>
 </div>
+<!-- Contenido -->
+<div class="py-5 px-3 px-md-5">
+<div class="container-fluid">
 {%- if novedades.size > 0 -%}
 {%- assign destacada = novedades.first -%}
-<div class="card p-3 mb-4 bg-white" style="border-radius:16px;">
+<div class="nv-card card rounded-3 p-3 mb-4">
 <div class="row g-4 align-items-center">
 <div class="col-lg-7">
 {%- if destacada.imagen -%}
@@ -95,7 +135,7 @@ permalink: /novedades/
 {%- endif -%}
 <span class="small text-muted d-inline-flex align-items-center">{{ icon_cal }}{{ destacada.date | date: "%d/%m/%Y" }}</span>
 </div>
-<h2 class="h3 fw-bolder mt-3 mb-3"><a href="{{ destacada.url | relative_url }}" class="text-decoration-none" style="color:#172b4d;">{{ destacada.title }}</a></h2>
+<h2 class="h3 fw-bolder mt-3 mb-3"><a href="{{ destacada.url | relative_url }}" class="nv-title-link">{{ destacada.title }}</a></h2>
 <p class="nv-excerpt">{{ destacada.descripcion | default: destacada.excerpt | strip_html | strip | truncate: 220 }}</p>
 <a href="{{ destacada.url | relative_url }}" class="nv-link text-decoration-none d-block text-end mt-3">Leer más →</a>
 </div>
@@ -105,7 +145,7 @@ permalink: /novedades/
 {%- for novedad in novedades offset:1 -%}
 {%- assign cat = novedad.categoria | downcase -%}
 <div class="col nv-card-col">
-<div class="card h-100 p-2 bg-white shadow-sm" style="border-radius:16px;">
+<div class="nv-card card rounded-3 h-100 p-2">
 {%- if novedad.imagen -%}
 <a href="{{ novedad.url | relative_url }}"><img src="{{ novedad.imagen | relative_url }}" alt="{{ novedad.title }}" class="w-100 d-block rounded-3" style="height:150px; object-fit:cover;"></a>
 {%- else -%}
@@ -118,7 +158,7 @@ permalink: /novedades/
 <span class="badge rounded-pill px-3 py-2 text-uppercase fw-semibold text-white nv-badge align-self-start">{{ novedad.categoria }}</span>
 {%- endif -%}
 <span class="small text-muted d-inline-flex align-items-center mt-2">{{ icon_cal }}{{ novedad.date | date: "%d/%m/%Y" }}</span>
-<h5 class="fs-6 fw-bold mt-2 mb-2"><a href="{{ novedad.url | relative_url }}" class="text-decoration-none" style="color:#172b4d;">{{ novedad.title }}</a></h5>
+<h5 class="fs-6 fw-bold mt-2 mb-2"><a href="{{ novedad.url | relative_url }}" class="nv-title-link">{{ novedad.title }}</a></h5>
 <p class="nv-excerpt flex-grow-1">{{ novedad.descripcion | default: novedad.excerpt | strip_html | strip | truncate: 100 }}</p>
 <a href="{{ novedad.url | relative_url }}" class="nv-link text-decoration-none mt-auto pt-2 align-self-end">Leer más →</a>
 </div>
@@ -126,11 +166,12 @@ permalink: /novedades/
 </div>
 {%- endfor -%}
 </div>
-<nav class="d-flex justify-content-center mt-5" id="novedades-pagination" aria-label="Paginación de novedades"><ul class="pagination pagination-sm flex-wrap justify-content-center mb-0"></ul></nav>
+<nav class="d-flex justify-content-center mt-5" id="novedades-pagination" aria-label="Paginación de novedades"><ul class="pagination flex-wrap justify-content-center mb-0"></ul></nav>
 {%- else -%}
 <div class="text-center text-muted py-5"><p>No hay novedades publicadas aún.</p></div>
 {%- endif -%}
-</div></div>
+</div>
+</div>
 </div>
 <script>
 (() => {
@@ -147,7 +188,7 @@ permalink: /novedades/
   let currentPage = 1;
 
   const createItem = (text, options = {}) => {
-    const { ariaLabel, onClick, className = "", active = false, disabled = false } = options;
+    const { ariaLabel, onClick, className = "", active = false, disabled = false, arrow = "" } = options;
     const item = document.createElement("li");
     item.className = `page-item ${className}`.trim();
     if (active) {
@@ -158,7 +199,17 @@ permalink: /novedades/
     const link = document.createElement("button");
     link.type = "button";
     link.className = "page-link";
-    link.textContent = text;
+    if (arrow) {
+      const label = document.createElement("span");
+      label.className = "nv-page-nav-text";
+      label.textContent = text;
+      const icon = document.createElement("span");
+      icon.textContent = arrow;
+      icon.setAttribute("aria-hidden", "true");
+      link.append(...(arrow === "←" ? [icon, label] : [label, icon]));
+    } else {
+      link.textContent = text;
+    }
     if (ariaLabel) link.setAttribute("aria-label", ariaLabel);
     if (disabled) link.disabled = true;
     if (onClick && !disabled) link.addEventListener("click", onClick);
@@ -208,6 +259,7 @@ permalink: /novedades/
     list.replaceChildren();
     list.appendChild(createItem("Anterior", {
       ariaLabel: "Página anterior",
+      arrow: "←",
       className: "nv-page-nav",
       disabled: currentPage === 1,
       onClick: () => goTo(currentPage - 1)
@@ -227,6 +279,7 @@ permalink: /novedades/
     });
     list.appendChild(createItem("Siguiente", {
       ariaLabel: "Página siguiente",
+      arrow: "→",
       className: "nv-page-nav",
       disabled: currentPage === pageCount,
       onClick: () => goTo(currentPage + 1)

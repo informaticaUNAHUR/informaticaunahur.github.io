@@ -25,6 +25,12 @@ layout: default
     display: block;
   }
 
+  /* Mismo borde y sombra que las tarjetas del listado (novedades.md) */
+  .novedad .nv-articulo {
+    border: 1px solid rgba(60, 147, 47, 0.35);
+    box-shadow: 0 2px 10px rgba(60, 147, 47, 0.1);
+  }
+
   .novedad .nv-badge {
     background: linear-gradient(135deg, var(--nv-accent) 0%, var(--nv-accent-dark) 100%);
     font-size: .75rem;
@@ -69,8 +75,7 @@ layout: default
     color: var(--nv-text);
     line-height: 1.9;
     max-width: 70ch;
-    margin-left: auto;
-    margin-right: auto;
+    min-height: 0; /* anula el alto mínimo de _sass/_post.scss */
   }
   .content-post h1, .content-post h2, .content-post h3,
   .content-post h4, .content-post h5, .content-post h6 {
@@ -116,7 +121,7 @@ layout: default
   }
 </style>
 
-<section class="novedad pt-5 pb-5" style="padding-top: clamp(6rem, 12vw, 8.75rem) !important;">
+<section class="novedad pt-5 pb-5">
   <div class="container-fluid px-3 px-md-5 px-lg-6">
     <div class="row justify-content-center">
       <div class="col-12 col-xl-10 col-xxl-9">
@@ -132,7 +137,7 @@ layout: default
           </ol>
         </nav>
 
-        <article class="card border-0 shadow overflow-hidden rounded-4 mb-5">
+        <article class="nv-articulo card rounded-3 overflow-hidden mb-5">
           {% if page.imagen %}
           <div class="bg-light text-center">
           <div class="w-100">
@@ -155,7 +160,7 @@ layout: default
                 </span>
                 {% endif %}
                 <time class="text-muted d-inline-flex align-items-center small" datetime="{{ page.date | date_to_xmlschema }}">
-                  <i class="far fa-calendar-alt me-2" style="color: var(--nv-accent);" aria-hidden="true"></i>
+                  <svg class="me-1" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                   {{ page.date | date: "%d/%m/%Y" }}
                 </time>
               </div>
