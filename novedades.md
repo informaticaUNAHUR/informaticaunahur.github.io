@@ -15,6 +15,26 @@ permalink: /novedades/
     --nv-ink: var(--brand-ink, #172b4d);
     --nv-text: var(--text, #2d3436);
   }
+  /* Mismo borde, sombra y hover que .cl-card-vigente de Carreras */
+  .novedades-page .nv-card {
+    background-color: #fff;
+    border: 1px solid rgba(60,147,47,0.35);
+    box-shadow: 0 2px 10px rgba(60,147,47,0.1);
+    transition: box-shadow .2s ease, transform .2s ease;
+  }
+  .novedades-page .nv-card:hover {
+    box-shadow: 0 6px 20px rgba(60,147,47,0.25);
+    transform: translateY(-2px);
+  }
+  .novedades-page .nv-title-link {
+    color: var(--nv-ink);
+    text-decoration: none;
+  }
+  .novedades-page .nv-title-link:hover,
+  .novedades-page .nv-title-link:focus {
+    color: var(--nv-accent);
+    text-decoration: underline;
+  }
   .novedades-page .nv-badge {
     background: linear-gradient(135deg, var(--nv-accent) 0%, var(--nv-accent-dark) 100%);
     font-size: .75rem;
@@ -22,8 +42,8 @@ permalink: /novedades/
   }
   .novedades-page .nv-excerpt {
     font-family: "Poppins", sans-serif;
-    font-size: 0.75rem;
-    line-height: 1.9;
+    font-size: 0.875rem;
+    line-height: 1.7;
     color: var(--nv-text);
   }
   .novedades-page .nv-link {
@@ -80,7 +100,7 @@ permalink: /novedades/
 <div class="container-fluid">
 {%- if novedades.size > 0 -%}
 {%- assign destacada = novedades.first -%}
-<div class="card p-3 mb-4 bg-white" style="border-radius:16px;">
+<div class="nv-card card rounded-3 p-3 mb-4">
 <div class="row g-4 align-items-center">
 <div class="col-lg-7">
 {%- if destacada.imagen -%}
@@ -96,7 +116,7 @@ permalink: /novedades/
 {%- endif -%}
 <span class="small text-muted d-inline-flex align-items-center">{{ icon_cal }}{{ destacada.date | date: "%d/%m/%Y" }}</span>
 </div>
-<h2 class="h3 fw-bolder mt-3 mb-3"><a href="{{ destacada.url | relative_url }}" class="text-decoration-none" style="color:#172b4d;">{{ destacada.title }}</a></h2>
+<h2 class="h3 fw-bolder mt-3 mb-3"><a href="{{ destacada.url | relative_url }}" class="nv-title-link">{{ destacada.title }}</a></h2>
 <p class="nv-excerpt">{{ destacada.descripcion | default: destacada.excerpt | strip_html | strip | truncate: 220 }}</p>
 <a href="{{ destacada.url | relative_url }}" class="nv-link text-decoration-none d-block text-end mt-3">Leer más →</a>
 </div>
@@ -106,7 +126,7 @@ permalink: /novedades/
 {%- for novedad in novedades offset:1 -%}
 {%- assign cat = novedad.categoria | downcase -%}
 <div class="col nv-card-col">
-<div class="card h-100 p-2 bg-white shadow-sm" style="border-radius:16px;">
+<div class="nv-card card rounded-3 h-100 p-2">
 {%- if novedad.imagen -%}
 <a href="{{ novedad.url | relative_url }}"><img src="{{ novedad.imagen | relative_url }}" alt="{{ novedad.title }}" class="w-100 d-block rounded-3" style="height:150px; object-fit:cover;"></a>
 {%- else -%}
@@ -119,7 +139,7 @@ permalink: /novedades/
 <span class="badge rounded-pill px-3 py-2 text-uppercase fw-semibold text-white nv-badge align-self-start">{{ novedad.categoria }}</span>
 {%- endif -%}
 <span class="small text-muted d-inline-flex align-items-center mt-2">{{ icon_cal }}{{ novedad.date | date: "%d/%m/%Y" }}</span>
-<h5 class="fs-6 fw-bold mt-2 mb-2"><a href="{{ novedad.url | relative_url }}" class="text-decoration-none" style="color:#172b4d;">{{ novedad.title }}</a></h5>
+<h5 class="fs-6 fw-bold mt-2 mb-2"><a href="{{ novedad.url | relative_url }}" class="nv-title-link">{{ novedad.title }}</a></h5>
 <p class="nv-excerpt flex-grow-1">{{ novedad.descripcion | default: novedad.excerpt | strip_html | strip | truncate: 100 }}</p>
 <a href="{{ novedad.url | relative_url }}" class="nv-link text-decoration-none mt-auto pt-2 align-self-end">Leer más →</a>
 </div>
