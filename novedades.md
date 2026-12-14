@@ -52,37 +52,56 @@ permalink: /novedades/
     font-weight: 600;
   }
   .novedades-page .nv-card-col[hidden] { display: none !important; }
-  .novedades-page .pagination .page-link {
-    color: var(--nv-accent-dark);
-    background-color: #fff;
-    border-color: rgba(60,147,47,0.45);
+  /* Paginado: botones separados, mismo estilo que site-botones.css */
+  .novedades-page .pagination {
+    align-items: center;
+    gap: .5rem;
   }
-  .novedades-page .pagination .page-link:hover {
-    color: #3c932f;
-    background-color: rgba(60,147,47,0.12);
+  .novedades-page .pagination .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0 .75rem;
+    color: var(--nv-accent);
+    background-color: #fff;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm, 8px);
+    font-size: .9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .novedades-page .pagination .nv-page-nav .page-link {
+    padding: 0 1.25rem;
     border-color: var(--nv-accent);
   }
-  .novedades-page .pagination .page-link:focus {
-    color: var(--nv-accent-dark);
-    background-color: rgba(60,147,47,0.12);
-    box-shadow: 0 0 0 .25rem rgba(60,147,47,0.25);
+  .novedades-page .pagination button.page-link:hover {
+    background-color: var(--brand-primary-soft, #eaf7e8);
   }
-  .novedades-page .pagination .page-item.active .page-link {
+  .novedades-page .pagination .page-link:focus { box-shadow: none; }
+  .novedades-page .pagination .page-link:focus-visible {
+    outline: 3px solid rgba(60,147,47,0.45);
+    outline-offset: 2px;
+  }
+  .novedades-page .pagination .page-item.active .page-link,
+  .novedades-page .pagination .nv-page-nav:not(.disabled) .page-link:hover {
     color: #fff;
     background-color: var(--nv-accent);
-    border-color: var(--nv-accent);
   }
-  .novedades-page .pagination .page-item.disabled .page-link {
-    color: #9aa3a8;
-    background-color: #fff;
-    border-color: rgba(60,147,47,0.2);
-  }
+  .novedades-page .pagination .page-item.disabled .page-link { color: #9aa3a8; }
+  .novedades-page .pagination .nv-page-nav.disabled .page-link { border-color: var(--border, #e3ece2); }
   .novedades-page .nv-page-summary { display: none; }
-  .novedades-page .nv-page-summary .page-link { white-space: nowrap; }
+  /* En mobile: flecha, "Página X de Y", flecha */
   @media (max-width: 575.98px) {
     .novedades-page .nv-page-number-item,
-    .novedades-page .nv-page-ellipsis { display: none !important; }
+    .novedades-page .nv-page-ellipsis,
+    .novedades-page .nv-page-nav-text { display: none !important; }
     .novedades-page .nv-page-summary { display: list-item; }
+    .novedades-page .pagination .nv-page-nav .page-link { padding: 0; }
   }
 </style>
 {%- assign novedades = site.novedades | sort: "date" | reverse -%}
@@ -147,7 +166,7 @@ permalink: /novedades/
 </div>
 {%- endfor -%}
 </div>
-<nav class="d-flex justify-content-center mt-5" id="novedades-pagination" aria-label="Paginación de novedades"><ul class="pagination pagination-sm flex-wrap justify-content-center mb-0"></ul></nav>
+<nav class="d-flex justify-content-center mt-5" id="novedades-pagination" aria-label="Paginación de novedades"><ul class="pagination flex-wrap justify-content-center mb-0"></ul></nav>
 {%- else -%}
 <div class="text-center text-muted py-5"><p>No hay novedades publicadas aún.</p></div>
 {%- endif -%}
@@ -169,7 +188,7 @@ permalink: /novedades/
   let currentPage = 1;
 
   const createItem = (text, options = {}) => {
-    const { ariaLabel, onClick, className = "", active = false, disabled = false } = options;
+    const { ariaLabel, onClick, className = "", active = false, disabled = false, arrow = "" } = options;
     const item = document.createElement("li");
     item.className = `page-item ${className}`.trim();
     if (active) {
@@ -180,7 +199,17 @@ permalink: /novedades/
     const link = document.createElement("button");
     link.type = "button";
     link.className = "page-link";
-    link.textContent = text;
+    if (arrow) {
+      const label = document.createElement("span");
+      label.className = "nv-page-nav-text";
+      label.textContent = text;
+      const icon = document.createElement("span");
+      icon.textContent = arrow;
+      icon.setAttribute("aria-hidden", "true");
+      link.append(...(arrow === "←" ? [icon, label] : [label, icon]));
+    } else {
+      link.textContent = text;
+    }
     if (ariaLabel) link.setAttribute("aria-label", ariaLabel);
     if (disabled) link.disabled = true;
     if (onClick && !disabled) link.addEventListener("click", onClick);
@@ -230,6 +259,7 @@ permalink: /novedades/
     list.replaceChildren();
     list.appendChild(createItem("Anterior", {
       ariaLabel: "Página anterior",
+      arrow: "←",
       className: "nv-page-nav",
       disabled: currentPage === 1,
       onClick: () => goTo(currentPage - 1)
@@ -249,6 +279,7 @@ permalink: /novedades/
     });
     list.appendChild(createItem("Siguiente", {
       ariaLabel: "Página siguiente",
+      arrow: "→",
       className: "nv-page-nav",
       disabled: currentPage === pageCount,
       onClick: () => goTo(currentPage + 1)
