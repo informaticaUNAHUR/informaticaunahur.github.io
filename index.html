@@ -104,6 +104,27 @@ padding_top_mobile="100px" %}
 {% endif %}
 
 <style>
+  /* Home: fondo blanco*/
+  html,
+  body {
+    background: #fff !important;
+  }
+  .main-banner,
+  .services,
+  .blog {
+    background: #fff !important;
+    background-image: none !important;
+  }
+  .main-banner::after,
+  .main-banner::before,
+  .services::after,
+  .services::before,
+  .blog::before,
+  .blog::after {
+    background-image: none !important;
+    display: none !important;
+  }
+
   {% if site.data.about %}
     .sobre-nosotros { padding: 20px 16px; }
     .sobre-nosotros > .container-fluid {
