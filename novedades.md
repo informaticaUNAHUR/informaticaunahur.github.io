@@ -66,17 +66,18 @@ permalink: /novedades/
   }
 </style>
 {%- assign novedades = site.novedades | sort: "date" | reverse -%}
-<div class="novedades-page container-fluid py-5 px-3 px-md-5">
-<div class="row"><div class="col-12">
-<div class="d-flex align-items-center justify-content-between p-4 p-md-5 mb-5" style="background:rgba(60,147,47,0.12); border-radius:16px;">
-<div class="flex-grow-1">
-<span class="small fw-bold text-uppercase" style="color:#3c932f; letter-spacing:1.5px;">Actualidad</span>
-<h1 class="fw-bolder mt-2 mb-0" style="color:#172b4d;">Novedades UNAHUR</h1>
-<div class="line-dec my-3"></div>
-<p class="text-secondary mb-0">Enterate de las últimas noticias, eventos, inscripciones y todo lo que pasa en la comunidad de informática.</p>
+<div class="novedades-page">
+<!-- Hero (cabecera común: _sass/_page-hero.scss) -->
+<div class="page-hero px-3 px-md-5">
+<div class="container-fluid">
+<h1 class="page-hero__titulo">Novedades <span class="page-hero__acento">UNAHUR</span></h1>
+<div class="page-hero__linea"></div>
+<p class="page-hero__bajada">Enterate de las últimas noticias, eventos, inscripciones y todo lo que pasa en la comunidad de informática.</p>
 </div>
-<svg class="d-none d-md-block flex-shrink-0 ms-4" width="200" height="140" viewBox="0 0 200 140" fill="none" aria-hidden="true"><circle cx="100" cy="70" r="62" fill="#3c932f" opacity=".18"/><path d="M62 56l60-28v84L62 84z" fill="#3c932f"/><rect x="38" y="52" width="30" height="36" rx="6" fill="#3c932f"/><path d="M72 88l8 28a5 5 0 0 0 5 4h8a4 4 0 0 0 4-5l-6-26z" fill="#3c932f"/><path d="M140 46l16-8M142 70h20M140 94l16 8" stroke="#3c932f" stroke-width="5" stroke-linecap="round"/></svg>
 </div>
+<!-- Contenido -->
+<div class="py-5 px-3 px-md-5">
+<div class="container-fluid">
 {%- if novedades.size > 0 -%}
 {%- assign destacada = novedades.first -%}
 <div class="card p-3 mb-4 bg-white" style="border-radius:16px;">
@@ -130,7 +131,8 @@ permalink: /novedades/
 {%- else -%}
 <div class="text-center text-muted py-5"><p>No hay novedades publicadas aún.</p></div>
 {%- endif -%}
-</div></div>
+</div>
+</div>
 </div>
 <script>
 (() => {
