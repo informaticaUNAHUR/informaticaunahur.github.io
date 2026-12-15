@@ -1,10 +1,21 @@
 {% include head-inner.html %}
 
   <body>
-  <div class="">
+  <div class="site-wrapper">
     {% include headernav.html %}
     <div class="navbar-spacer" style="height: 76px;"></div>
     <style>
+      .site-wrapper {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .site-wrapper > .site-main {
+        flex: 1 0 auto;
+      }
+      .site-wrapper > .site-footer {
+        flex-shrink: 0;
+      }
       @media (max-width: 991.98px) {
         .navbar-spacer {
           height: 64px !important;
@@ -12,7 +23,9 @@
       }
     </style>
 
+    <div class="site-main">
     {{ content }}
+    </div>
 
     {% include footer.html %}
   </div>
