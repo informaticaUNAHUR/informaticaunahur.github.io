@@ -37,7 +37,7 @@ carreras:
       implementar y gestionar estrategias de seguridad informática en
       organizaciones de diversa índole, analizando vulnerabilidades y
       desarrollando respuestas ante incidentes.
-    imagen: /assets/uploads/images/services-image-03.jpg
+    imagen: https://www.netacad.com/p/ff9e491c-49be-4734-803e-a79e6e83dab1/81e0b761-d0e6-461b-8f3d-0d18d566275b/image.png?ut=1614279411709
   - nombre: Licenciatura en Desarrollo de Videojuegos y Simulaciones
     titulo_intermedio: Técnico/a Universitario en Programación de Videojuegos
     nueva: true
