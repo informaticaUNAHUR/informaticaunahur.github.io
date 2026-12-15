@@ -11,7 +11,7 @@ carreras:
       afectar la seguridad, salud, bienes o derechos.
     nueva: true
     nombre: Licenciatura en Informática
-    imagen: /assets/uploads/images/1000119317-1024x683.jpg
+    imagen: https://informaticaunahur.github.io/assets/uploads/images/services-image-03.jpg
     etiqueta: Nuevo Plan
     icono: /assets/img/Informatica-licenciatura-icono.png
     habilidades:
