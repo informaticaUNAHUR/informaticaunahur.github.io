@@ -24,7 +24,7 @@ tabla_datos:
       grado: "3200"
     - label: Materias
       grado: "45"
-      intermedio: "23"
+      intermedio: "17"
     - label: Créditos ACA
       grado: "30"
       intermedio: "12"

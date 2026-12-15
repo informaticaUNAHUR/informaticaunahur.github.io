@@ -1,16 +1,16 @@
 subtitulo: Documentación
 titulo: Documentación y recursos
 destacado:
-  categoria: Guía
-  fecha: "2026"
-  titulo: ¿Cómo inscribirse a materias?
-  descripcion: Guía paso a paso para realizar la inscripción correctamente desde el SIU Guaraní.
-  imagen: /assets/uploads/images/blog-post-01.jpg
-  url: "#"
   autor_texto: UNAHUR Informática
+  descripcion: Guía paso a paso para realizar la inscripción correctamente desde
+    el SIU Guaraní.
+  url: "#"
   autor_imagen: /assets/uploads/images/author-post.jpg
-  contenido: |
+  categoria: Guía
+  imagen: /assets/uploads/images/img_2484-980x653.jpg
+  contenido: >
     <h5>Pasos para inscribirse</h5>
+
     <ol>
       <li>Ingresá al <strong>SIU Guaraní</strong> con tu usuario y contraseña de UNAHUR.</li>
       <li>Ir a <em>Alumnos → Inscripción a cursadas</em>.</li>
@@ -18,33 +18,38 @@ destacado:
       <li>Elegí las materias que querés cursar y verificá que cumplís las correlativas.</li>
       <li>Confirmá la inscripción y guardá el comprobante.</li>
     </ol>
-    <p><strong>Importante:</strong> la inscripción solo está disponible en los períodos habilitados. Consultá las fechas en el calendario académico.</p>
 
+    <p><strong>Importante:</strong> la inscripción solo está disponible en los períodos habilitados. Consultá las fechas en el calendario académico.</p>
+  titulo: ¿Cómo inscribirse a materias?
+  fecha: "2026"
 items:
   - categoria: Calendario
     fecha: "2026"
     titulo: Calendario académico
     descripcion: Fechas importantes de cursada, exámenes y recesos.
-    imagen: /assets/uploads/images/desarrolladores.jpg
+    imagen: /assets/uploads/images/pie-de-pagina-7-de-8.jpg
     url: https://unahur.edu.ar/calendario-academico/
-    contenido: |
-      <p>El calendario académico contiene todas las fechas importantes del año:</p>
+    contenido: >
+      <p>El calendario académico contiene todas las fechas importantes del
+      año:</p>
+
       <ul>
         <li>Inicio y fin de cuatrimestres</li>
         <li>Períodos de inscripción a materias</li>
         <li>Fechas de exámenes finales</li>
         <li>Recesos y feriados universitarios</li>
       </ul>
-      <p>El calendario oficial está publicado en el sitio de UNAHUR.</p>
 
+      <p>El calendario oficial está publicado en el sitio de UNAHUR.</p>
   - categoria: Consejos
     fecha: "2026"
     titulo: Cómo organizar tu cursada
     descripcion: Tips para planificar mejor tu año académico.
-    imagen: /assets/uploads/images/blog-post-04.jpg
+    imagen: /assets/uploads/images/img_9926-scaled.jpg
     url: "#"
-    contenido: |
+    contenido: >
       <h5>Tips para organizar tu cursada</h5>
+
       <ul>
         <li>Revisá el <strong>plan de estudios</strong> de tu carrera y miŕa los contenidos.</li>
         <li>No sobrecargues el cuatrimestre: 3 o 4 materias es un ritmo sostenible para la mayoría.</li>
@@ -52,48 +57,64 @@ items:
         <li>Usá el <strong>campus virtual</strong> para revisar materiales .</li>
         <li>Sumáte al <strong>Discord</strong> de informática para conectar con compañeros de las mismas materias.</li>
       </ul>
-
   - categoria: Comunicación
     fecha: "2026"
     titulo: Cómo usar Discord
-    descripcion: Discord es el medio de comunicación oficial de las carreras de informática. Aprendé a sacarle el máximo provecho.
-    imagen: /assets/uploads/images/discord-icon.png
+    descripcion: Discord es el medio de comunicación oficial de las carreras de
+      informática. Aprendé a sacarle el máximo provecho.
+    imagen: /assets/uploads/images/discord-business-model.jpg
     url: "#"
-    contenido: |
-      <p><strong>Discord</strong> es el medio de comunicación oficial de las carreras de informática de UNAHUR.</p>
+    contenido: >
+      <p><strong>Discord</strong> es el medio de comunicación oficial de las
+      carreras de informática de UNAHUR.</p>
+
       <h5>¿Para qué sirve?</h5>
+
       <ul>
         <li>Canales por materia para consultas y materiales.</li>
         <li>Anuncios importantes del ITI.</li>
         <li>Canales de cada carrera para noticias específicas.</li>
         <li>Espacios de consulta con docentes y coordinadores.</li>
       </ul>
-      <p>Ingresá con tu cuenta de Discord y usá el enlace de invitación oficial para unirte al servidor.</p>
 
+      <p>Ingresá con tu cuenta de Discord y usá el enlace de invitación oficial para unirte al servidor.</p>
   - categoria: Recursos
     fecha: "2026"
     titulo: Campus virtual y otros recursos
-    descripcion: Accedé al campus virtual, tutoriales y materiales de apoyo para tus materias.
-    imagen: /assets/uploads/images/blog-post-03.jpg
+    descripcion: Accedé al campus virtual, tutoriales y materiales de apoyo para tus
+      materias.
+    imagen: /assets/uploads/images/captura-de-pantalla-2026-12-14-233408.png
     url: "#"
-    contenido: |
+    contenido: >
       <h5>Usuario SIU</h5>
-      <p>Para acceder a los sistemas de UNAHUR necesitás solicitar tu usuario SIU.</p>
-      <p><a href="https://servicios.unahur.edu.ar/unahur3w/acceso" target="_blank" rel="noopener noreferrer" class="btn-primario">Solicitar usuario SIU</a></p>
-      <h5>Campus Virtual</h5>
-      <p>Accedé al campus virtual con tu usuario SIU para ver materiales, foros y entregas de cada materia.</p>
-      <p><a href="https://campus.unahur.edu.ar/" target="_blank" rel="noopener noreferrer" class="btn-primario">Ir al Campus Virtual</a></p>
-      <h5>Email estudiantil</h5>
-      <p>Para solicitar tu email estudiantil escribí a <strong>informatica@unahur.edu.ar</strong>.</p>
-      <p><a href="mailto:informatica@unahur.edu.ar" class="btn-primario">Solicitar email estudiantil</a></p>
 
+      <p>Para acceder a los sistemas de UNAHUR necesitás solicitar tu usuario SIU.</p>
+
+      <p><a href="https://servicios.unahur.edu.ar/unahur3w/acceso" target="_blank" rel="noopener noreferrer" class="btn-primario">Solicitar usuario SIU</a></p>
+
+      <h5>Campus Virtual</h5>
+
+      <p>Accedé al campus virtual con tu usuario SIU para ver materiales, foros y entregas de cada materia.</p>
+
+      <p><a href="https://campus.unahur.edu.ar/" target="_blank" rel="noopener noreferrer" class="btn-primario">Ir al Campus Virtual</a></p>
+
+      <h5>Email estudiantil</h5>
+
+      <p>Para solicitar tu email estudiantil escribí a <strong>informatica@unahur.edu.ar</strong>.</p>
+
+      <p><a href="mailto:informatica@unahur.edu.ar" class="btn-primario">Solicitar email estudiantil</a></p>
   - categoria: Cursada
     fecha: "2026"
     titulo: ¿Dónde curso?
     descripcion: Conocé las aulas donde se dictan las materias cada día.
-    imagen: /assets/uploads/images/blog-post-01.jpg
+    imagen: /assets/uploads/images/img_1652.jpg
     url: "#"
-    contenido: |
-      <p>La mayor parte de las materias de informática se distribuyen en el edificio Malvinas Argentinas, Justicia Social y Trabajo Argentino. En algunos casos, en La Patria, Gratuidad Universitaria o en el anexo de Calasanz.</strong>.</p>
+    contenido: >
+      <p>La mayor parte de las materias de informática se distribuyen en el
+      edificio Malvinas Argentinas, Justicia Social y Trabajo Argentino. En
+      algunos casos, en La Patria, Gratuidad Universitaria o en el anexo de
+      Calasanz.</strong>.</p>
+
       <p>Los horarios y aulas de cada materia se publican al inicio de cada cuatrimestre en el sistema de aulas.</p>
+
       <p><a href="https://dondecurso.unahur.edu.ar/reservas2k/web/classroom_horary.php" target="_blank" rel="noopener noreferrer" class="btn-primario">Buscar mi aula</a></p>
