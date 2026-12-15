@@ -83,7 +83,7 @@ items:
     titulo: Campus virtual y otros recursos
     descripcion: Accedé al campus virtual, tutoriales y materiales de apoyo para tus
       materias.
-    imagen: /assets/uploads/images/blog-post-03.jpg
+    imagen: /assets/uploads/images/screenshot_2.png
     url: "#"
     contenido: >
       <h5>Usuario SIU</h5>
@@ -107,7 +107,7 @@ items:
     fecha: "2026"
     titulo: ¿Dónde curso?
     descripcion: Conocé las aulas donde se dictan las materias cada día.
-    imagen: /assets/uploads/images/blog-post-01.jpg
+    imagen: /assets/uploads/images/img_8304.jpg
     url: "#"
     contenido: >
       <p>La mayor parte de las materias de informática se distribuyen en el
