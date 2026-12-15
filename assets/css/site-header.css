@@ -1,0 +1,222 @@
+
+.site-header {
+  background-color: var(--bg, #fff);
+  border-bottom: 1px solid var(--border, #e3ece2);
+}
+
+.site-header .navbar {
+  min-height: 76px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Marca / logo */
+.site-header .navbar-brand.site-brand {
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+
+.site-header .site-brand img {
+  display: block;
+  width: auto;
+  max-height: 52px;
+}
+
+/* "| Informática" al lado del logo (texto, no imagen) */
+.site-header .navbar-brand.site-brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-header .site-brand__sep {
+  width: 2px;
+  height: 36px;
+  margin: 0 14px;
+  background-color: #8a8c8e;
+}
+
+.site-header .site-brand__area {
+  font-family: var(--font-base, "Poppins", sans-serif);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--brand-navy, #06273e);
+}
+
+.site-header .site-brand:focus-visible {
+  outline: 2px solid var(--brand-primary, #3c932f);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Menu */
+.site-header .navbar-light .navbar-nav {
+  align-items: center;
+  gap: 6px;
+}
+
+.site-header .navbar-light .navbar-nav .nav-link {
+  position: relative;
+  padding: 10px 14px;
+  font-family: var(--font-base, "Poppins", sans-serif);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+  color: var(--brand-ink-deep, #0a1b54);
+  transition: color var(--transition-base, 0.2s ease);
+}
+
+.site-header .navbar-light .navbar-nav .nav-link:hover,
+.site-header .navbar-light .navbar-nav .nav-link:focus {
+  color: var(--brand-primary-dark, #3c932f);
+}
+
+.site-header .navbar-light .navbar-nav .nav-link:focus-visible {
+  outline: 2px solid var(--brand-primary, #3c932f);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.site-header .navbar-light .navbar-nav .nav-link.active {
+  color: var(--brand-primary, #3c932f);
+  font-weight: 600;
+}
+
+.site-header .navbar-light .navbar-nav .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--brand-primary, #3c932f);
+}
+
+/* Boton hamburguesa */
+.site-header .navbar-light .navbar-toggler {
+  padding: 6px 10px;
+  border: 1px solid var(--border, #e3ece2);
+  border-radius: var(--radius-sm, 8px);
+}
+
+.site-header .navbar-light .navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(60, 147, 47, 0.18);
+}
+
+/* El home no usa spacer: compensamos la altura del header fijo en el banner */
+.main-banner {
+  padding-top: 202px;
+}
+
+/* ==========================================================================
+   Tablet horizontal / notebooks chicas
+   El logo es ancho (ratio ~3.3:1): entre 992 y 1199 px hay que achicarlo y
+   compactar el menu para que los 7 items entren en una linea.
+   ========================================================================== */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .site-header .site-brand img {
+    max-height: 44px;
+  }
+
+  .site-header .site-brand__sep {
+    height: 28px;
+    margin: 0 10px;
+  }
+
+  .site-header .site-brand__area {
+    font-size: 20px;
+  }
+
+  .site-header .navbar-light .navbar-nav {
+    gap: 2px;
+  }
+
+  .site-header .navbar-light .navbar-nav .nav-link {
+    padding: 10px;
+  }
+
+  .site-header .navbar-light .navbar-nav .nav-link.active::after {
+    left: 10px;
+    right: 10px;
+  }
+}
+
+/* ==========================================================================
+   Mobile / tablet
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  /* Alto fijo por padding (10 + 44 + 10 = 64px), no por min-height:
+     con min-height el logo queda centrado con el menú cerrado y salta
+     hacia arriba al abrirlo, porque el alto sobrante desaparece. */
+  .site-header .navbar {
+    min-height: 0;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .site-header .site-brand img {
+    max-height: 44px;
+  }
+
+  .site-header .site-brand__sep {
+    height: 26px;
+    margin: 0 10px;
+  }
+
+  .site-header .site-brand__area {
+    font-size: 18px;
+  }
+
+  .site-header .navbar-collapse {
+    margin-top: 8px;
+    padding: 6px 0 10px;
+    border-top: 1px solid var(--border, #e3ece2);
+  }
+
+  .site-header .navbar-light .navbar-nav {
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .site-header .navbar-light .navbar-nav .nav-link {
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--border, #e3ece2);
+  }
+
+  .site-header .navbar-light .navbar-nav .nav-item:last-child .nav-link {
+    border-bottom: 0;
+  }
+
+  .site-header .navbar-light .navbar-nav .nav-link.active::after {
+    display: none;
+  }
+
+  .main-banner {
+    padding-top: 190px;
+  }
+}
+
+/* Celulares angostos: logo + "Informática" + menú tienen que entrar en una línea */
+@media (max-width: 379.98px) {
+  /* Logo más chico: más padding para mantener los 64px */
+  .site-header .navbar {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .site-header .site-brand img {
+    max-height: 36px;
+  }
+
+  .site-header .site-brand__sep {
+    height: 22px;
+    margin: 0 8px;
+  }
+
+  .site-header .site-brand__area {
+    font-size: 15px;
+  }
+}

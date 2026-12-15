@@ -1,0 +1,48 @@
+/* 
+  Design tokens - Informática UNAHUR
+  Fuente única de color, tipografía, radios y sombras. Se carga antes que el resto de las hojas de estilo.
+*/
+
+:root {
+  /* Marca (verde institucional) */
+  --brand-primary: #3c932f;
+  --brand-primary-dark: #3c932f;
+  --brand-primary-deep: #3c932f;
+  --brand-primary-soft: #eaf7e8;
+  --brand-primary-soft-2: rgba(60, 147, 47, 0.12);
+
+  /* Tinta / neutros */
+  --brand-ink: #172b4d;
+  --brand-ink-deep: #0a1b54;
+  --brand-navy: #06273e;
+  --text: #2d3436;
+  --text-muted: #5b5c5e;
+  --bg: #ffffff;
+  --bg-soft: #f6fbf4;
+  --border: #e3ece2;
+
+  /* Tipografía */
+  --font-base: "Poppins", sans-serif;
+  --fs-hero: clamp(2rem, 4.5vw, 3.25rem);
+  --fs-h1: 2.5rem;
+  --fs-h2: 2rem;
+  --fs-h3: 1.4rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --lh-heading: 1.15;
+  --lh-body: 1.7;
+
+  /* UI */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 2px 10px rgba(60, 147, 47, 0.10);
+  --shadow-card: 0 6px 20px rgba(60, 147, 47, 0.18);
+  --transition-base: 0.2s ease;
+
+  /* Aliases de compatibilidad (tema / páginas) */
+  --color-primary: var(--brand-primary);
+  --color-primary-dark: var(--brand-primary-dark);
+  --color-primary-light: #3c932f;
+}

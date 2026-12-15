@@ -1,13 +1,396 @@
-#table-div {
-  font-size: 1rem;
-  border-collapse: collapse;
-  width: 100%;
-  overflow-x: visible;
+// Detalle de carrera (_layouts/carrera.html)
+
+// Links de texto: el tema fuerza text-decoration:none !important en todos los <a>
+%cr-link {
+  color: #3c932f;
+  font-weight: 600;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: #3c932f;
+  }
 }
 
-@media (max-width: 768px) {
-  #table-div {
-    font-size: 0.8rem;
-    overflow-x: auto;
+.carrera-detalle {
+  // Franja del encabezado (fondo apenas teal, distinto del resto)
+  .cr-hero {
+    background-color: #f6fbf4;
+    border-bottom: 1px solid #e3ece2;
+  }
+
+  .cr-badge {
+    background-color: #eaf7e8;
+    color: #3c932f;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+  }
+
+  .cr-subtitulo {
+    font-size: 1.1rem;
+    color: #444;
+  }
+
+  .cr-intermedio {
+    color: #3c932f;
+  }
+
+  // Card resumen (tabla_datos): filas tipo tabla, mismo estilo que las fechas de Horarios
+  .cr-resumen {
+    background-color: #eef7ea;
+    border: 1px solid rgba(60, 147, 47, .45);
+    box-shadow: 0 2px 8px rgba(60, 147, 47, .08);
+
+    // En pantallas anchas no se estira: tope de ancho, pegada a la derecha
+    @media (min-width: 992px) {
+      max-width: 34rem;
+      margin-left: auto;
+    }
+
+    // Mobile: menos padding para que entre la fila completa
+    @media (max-width: 575.98px) {
+      .card-body {
+        padding: .75rem !important;
+      }
+    }
+  }
+
+  .cr-resumen-cabecera {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #3c932f;
+    border-bottom: 1px solid rgba(60, 147, 47, .35);
+
+    @media (max-width: 575.98px) {
+      font-size: .55rem;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+  }
+
+  // Ancho fijo para que Grado e Intermedio queden alineados entre filas
+  .cr-resumen-col {
+    min-width: 4.5rem;
+
+    @media (max-width: 575.98px) {
+      min-width: 0;
+      width: 3.5rem;
+    }
+  }
+
+  // Fila: ícono | etiqueta | valores (grid, así cambia de forma sin tocar el HTML)
+  .cr-resumen-fila {
+    display: grid;
+    // minmax(0, 1fr): la etiqueta puede achicarse aunque tenga palabras largas
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 1rem;
+    border-bottom: 1px solid rgba(60, 147, 47, .25);
+
+    // Mobile: misma fila, todo más compacto (la etiqueta larga hace salto de línea)
+    @media (max-width: 575.98px) {
+      column-gap: .4rem;
+
+      dt {
+        font-size: .75rem;
+        overflow-wrap: anywhere;
+      }
+
+      .cr-dato-valor {
+        font-size: .8rem;
+      }
+    }
+
+    &:last-child {
+      border-bottom: 0;
+      padding-bottom: 0 !important;
+    }
+  }
+
+  .cr-dato-icono {
+    width: 2rem;
+    height: 2rem;
+    font-size: .8rem;
+    background-color: #3c932f;
+    color: #fff;
+
+    @media (max-width: 575.98px) {
+      width: 1.4rem;
+      height: 1.4rem;
+      font-size: .6rem;
+    }
+  }
+
+  .cr-dato-label {
+    font-size: .8rem;
+    color: #444;
+  }
+
+  .cr-dato-valor {
+    font-size: 1rem;
+    color: #172b4d;
+  }
+
+  .cr-dato-intermedio {
+    color: #3c932f;
+  }
+
+  // "intermedio" junto al valor: solo para lectores de pantalla en modo tabla
+  // (ahí lo dice el encabezado), visible en modo grilla
+  .cr-etq {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  // Desde 1100px: grilla como el mockup → Duración destacada arriba,
+  // el resto en 2 columnas con divisor vertical, íconos de línea y
+  // "grado | intermedio" con su aclaración abajo.
+  // (Con menos ancho "(Intermedio)" no entra en la celda → queda la tabla)
+  @media (min-width: 1100px) {
+    .cr-resumen-cabecera {
+      display: none !important;
+    }
+
+    .cr-resumen dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .cr-resumen-fila {
+      grid-template-columns: auto 1fr;
+      align-items: start;
+      column-gap: .6rem;
+      row-gap: .35rem;
+      padding-left: 0;
+      padding-right: 1rem;
+      border-bottom: 0;
+
+      // Columna derecha: divisor vertical
+      &:nth-child(odd):not(:first-child) {
+        padding-left: 1rem;
+        padding-right: 0;
+        border-left: 1px solid rgba(60, 147, 47, .35);
+      }
+
+      .cr-dato-icono {
+        width: auto;
+        height: auto;
+        background-color: transparent;
+        color: #3c932f;
+        font-size: 1.1rem;
+      }
+
+      .cr-dato-label {
+        font-size: .8rem;
+        font-weight: 700 !important;
+        color: #3c932f;
+      }
+
+      dd {
+        grid-column: 2;
+        align-items: flex-start;
+        gap: .5rem !important;
+      }
+
+      .cr-resumen-col {
+        min-width: 0;
+        text-align: start !important;
+      }
+
+      .cr-dato-valor {
+        font-size: 1rem;
+        color: #172b4d;
+      }
+
+      .cr-dato-intermedio {
+        padding-left: .5rem;
+        border-left: 2px solid #3c932f;
+      }
+
+      .cr-sin-valor {
+        display: none;
+      }
+
+      // Aclaración debajo de cada valor: (Grado) / (Intermedio)
+      .cr-etq {
+        position: static;
+        display: block;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip: auto;
+        font-size: .65rem;
+        font-weight: 400;
+        color: #555;
+        white-space: nowrap;
+
+        &::before { content: "("; }
+        &::after { content: ")"; }
+      }
+
+      // Duración: ocupa todo el ancho, ícono en círculo y valores grandes
+      &:first-child {
+        grid-column: 1 / -1;
+        padding: 0 0 1.25rem !important;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid rgba(60, 147, 47, .35);
+
+        .cr-dato-icono {
+          grid-row: 1 / span 2;
+          align-self: center;
+          width: 3rem;
+          height: 3rem;
+          margin-right: .5rem;
+          background-color: #3c932f;
+          color: #fff;
+          font-size: 1.2rem;
+        }
+
+        .cr-dato-valor {
+          font-size: 1.35rem;
+        }
+
+        .cr-dato-intermedio {
+          margin-left: 1.5rem;
+          padding-left: 2rem;
+          border-left-width: 1px;
+          border-left-color: rgba(60, 147, 47, .35);
+          font-weight: 400 !important;
+        }
+      }
+
+      &:last-child {
+        padding-bottom: 1rem !important;
+      }
+    }
+  }
+
+  // Cards de cada año: borde y sombra teal (igual que Horarios / Carreras)
+  .cr-cuatri-card {
+    border: 1px solid rgba(60, 147, 47, .35);
+    box-shadow: 0 2px 10px rgba(60, 147, 47, .1);
+  }
+
+  .cr-cuenta {
+    background-color: #eaf7e8;
+    color: #3c932f;
+  }
+
+  // Texto del markdown (body del .md), caja teal igual a .hr-aviso
+  .cr-aviso {
+    background-color: #eaf7e8;
+    border: 1px solid rgba(60, 147, 47, .45);
+
+    .cr-aviso-icono {
+      color: #3c932f;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      @extend %cr-link;
+    }
+  }
+
+  // Plan de estudios
+  .cr-linea {
+    height: 2px;
+    background-color: #3c932f;
+    opacity: .4;
+  }
+
+  .cr-cuatri-toggle {
+    color: inherit;
+    font-size: inherit;
+
+    &:focus {
+      box-shadow: inset 0 0 0 .2rem rgba(60, 147, 47, .35);
+    }
+  }
+
+  .cr-numero {
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: #3c932f;
+    color: #fff;
+  }
+
+  .cr-chevron {
+    width: 2rem;
+    height: 2rem;
+    font-size: .8rem;
+
+    .fa {
+      transition: transform .2s;
+    }
+  }
+
+  .cr-cuatri-toggle:not(.collapsed) .cr-chevron .fa {
+    transform: rotate(180deg);
+  }
+
+  .cr-tabla {
+    font-size: .85rem;
+
+    th {
+      font-weight: 600;
+      color: #495057;
+    }
+
+    td,
+    th {
+      padding: .75rem 1rem;
+    }
+
+    @media (max-width: 767.98px) {
+      font-size: .75rem;
+
+      td,
+      th {
+        padding: .5rem .75rem;
+      }
+    }
+
+    a {
+      @extend %cr-link;
+    }
+
+    .cr-chip {
+      background-color: #eaf7e8;
+      color: #3c932f;
+      font-weight: 400;
+      text-decoration: none !important;
+      font-size: .8rem;
+      line-height: 1.3;
+
+      &:hover {
+        background-color: #dcefd8;
+      }
+
+      @media (max-width: 767.98px) {
+        font-size: .7rem;
+      }
+    }
+  }
+
+  // Sin animaciones si el usuario lo pide
+  @media (prefers-reduced-motion: reduce) {
+    .cr-chevron .fa {
+      transition: none;
+    }
   }
 }

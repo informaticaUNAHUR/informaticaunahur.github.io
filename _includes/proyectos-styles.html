@@ -1,0 +1,140 @@
+<style>
+  .proyectos-wrap {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 5px 16px;
+    box-sizing: border-box;
+    background: #fff;
+  }
+  @media (min-width: 768px) {
+    .proyectos-wrap {
+      padding-left: 48px;
+      padding-right: 48px;
+    }
+  }
+  .pf-card-proyecto {
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+    transition:
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+    text-decoration: none;
+    color: inherit;
+  }
+  .pf-card-proyecto:hover {
+    box-shadow: 0 6px 20px rgba(60, 147, 47, 0.25);
+    transform: translateY(-2px);
+    color: inherit;
+  }
+  .pf-card-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    background: #eaf7e8;
+  }
+  .pf-card-body {
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .pf-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 999px;
+    padding: 3px 10px;
+    margin: 0 6px 8px 0;
+  }
+  .pf-badge-categoria {
+    background: #eaf7e8;
+    color: #3c932f;
+  }
+  .pf-badge-tipo {
+    background: #eaf7e8;
+    color: #3c932f;
+  }
+  .pf-badge-estado {
+    background: #eaf7e8;
+    color: #3c932f;
+  }
+  .pf-badge-destacado {
+    background: #3c932f;
+    color: #fff;
+  }
+  .proyectos-wrap .breadcrumb a {
+    color: #3c932f;
+    text-decoration: none;
+  }
+  .pf-seccion {
+    margin-bottom: 44px;
+  }
+  .pf-seccion-titulo {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #172b4d;
+    margin: 0 0 16px;
+  }
+  .pf-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 16px;
+    overflow-x: auto;
+    overflow-anchor: none;
+    padding-bottom: 12px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    flex-direction: row;
+  }
+  .pf-track .pf-card-proyecto {
+    flex: 0 0 auto;
+    width: 320px;
+    max-width: 85vw;
+    height: auto;
+    scroll-snap-align: start;
+  }
+  .pf-seccion.pf-expandida .pf-track {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+  .pf-seccion.pf-expandida .pf-track .pf-card-proyecto {
+    width: auto;
+    max-width: none;
+  }
+  .pf-ver-todos {
+    margin-top: 14px;
+  }
+  .pf-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 6px;
+  }
+  #pf-filtros .form-control,
+  #pf-filtros .form-select,
+  #pf-orden {
+    border: 1px solid #d5dbdb;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #2a2a2a;
+  }
+  #pf-filtros .form-control:focus,
+  #pf-filtros .form-select:focus,
+  #pf-orden:focus {
+    border-color: #3c932f;
+    box-shadow: 0 0 0 0.2rem rgba(60, 147, 47, 0.25);
+  }
+</style>

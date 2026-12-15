@@ -1,13 +1,13 @@
 :root {
-  --color-primary: #4db6ad;
-  --color-primary-dark: #3a9d94;
-  --color-primary-light: #80cbc4;
-  --color-text: #333333;
-  --color-text-light: #888888;
-  --color-background: #ffffff;
-  --color-border: #e0e0e0;
+  --color-primary: var(--brand-primary, #3c932f);
+  --color-primary-dark: var(--brand-primary-dark, #3c932f);
+  --color-primary-light: #3c932f;
+  --color-text: var(--text, #2d3436);
+  --color-text-light: var(--text-muted, #5b5c5e);
+  --color-background: var(--bg, #ffffff);
+  --color-border: var(--border, #e3ece2);
 
-  --font-family: "Poppins", sans-serif;
+  --font-family: var(--font-base, "Poppins", sans-serif);
   --font-size-base: 1rem;
   --line-height-base: 1.75;
 
