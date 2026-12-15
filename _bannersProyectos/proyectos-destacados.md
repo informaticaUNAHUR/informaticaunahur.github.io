@@ -7,8 +7,6 @@ descripcion: >
   últimas etapas: analítica académica, seguridad, componentes de interfaz y
   prácticas profesionales.
 imagen: /assets/uploads/images/desarrolladores.jpg
-boton_url: "#portfolio"
-boton_texto: Ver proyectos destacados
 orden: 1
 boton_externo: false
 ---
