@@ -7,7 +7,7 @@ destacado:
   url: "#"
   autor_imagen: /assets/uploads/images/author-post.jpg
   categoria: Guía
-  imagen: /assets/uploads/images/blog-post-01.jpg
+  imagen: /assets/uploads/images/img_2484-980x653.jpg
   contenido: >
     <h5>Pasos para inscribirse</h5>
 
@@ -83,7 +83,7 @@ items:
     titulo: Campus virtual y otros recursos
     descripcion: Accedé al campus virtual, tutoriales y materiales de apoyo para tus
       materias.
-    imagen: /assets/uploads/images/captura-de-pantalla-2026-12-14-233408.png
+    imagen: /assets/uploads/images/blog-post-03.jpg
     url: "#"
     contenido: >
       <h5>Usuario SIU</h5>
