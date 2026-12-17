@@ -46,7 +46,7 @@ cuatrimestres:
         correlativas: "-"
       - slug: tallerInterpretesComandos
         correlativas:
-          - introduccionSistemasComunicacionSeguridad
+          - introduccionLogicaProblemasComputacionales
       - slug: organizacionComputadoras1
         correlativas: "-"
       - slug: basesDatos
@@ -54,7 +54,7 @@ cuatrimestres:
           - introduccionLogicaProblemasComputacionales
       - slug: tallerProgramacionI
         correlativas:
-          - introduccionSistemasComunicacionSeguridad
+          - introduccionLogicaProblemasComputacionales
         nombre: Taller de programacion
   - nombre: Segundo Año
     horas: ""
@@ -97,6 +97,7 @@ cuatrimestres:
         correlativas:
           - redesComputadoras
           - sistemasOperativos
+          - organizacionComputadoras2
       - slug: matematicaParaInformatica2
         correlativas:
           - matematicaParaInformatica1
@@ -121,7 +122,7 @@ cuatrimestres:
     materias:
       - slug: ciberseguridadNube
         correlativas:
-          - tecnologiaSociedad
+          - desarrolloSeguro
       - slug: ciberseguridadOfensiva
         correlativas:
           - desarrolloSeguro

@@ -60,6 +60,7 @@ cuatrimestres:
       - slug: programacionConObjetos1
         correlativas:
           - tallerProgramacionI
+        nombre: Programación con Objetos
       - slug: disenoInterfacesExperienciaUsuario
         correlativas:
           - arteDigitalVideojuegos
@@ -92,19 +93,20 @@ cuatrimestres:
           - tallerDisenoConceptualJuegos
       - slug: tecnologiasInteractivas
         correlativas:
-          - tallerProgramacionI
+          - introduccionLogicaProblemasComputacionales
       - slug: cienciasAplicadasDiseno
         correlativas:
           - matematicaParaInformatica1
       - slug: simulacion1
         correlativas:
-          - programacionVideojuegos1
+          - tallerProgramacionI
       - slug: disenoAnimacion3d
         correlativas:
           - arteDigitalVideojuegos
       - slug: simulacion2
         correlativas:
           - simulacion1
+          - elementosIngenieriaSoftware
       - slug: tecnologiaSociedad
         correlativas: "-"
       - slug: matematicaParaInformatica2
@@ -120,7 +122,7 @@ cuatrimestres:
       - slug: programacionVideojuegos3
         correlativas:
           - basesDatos
-          - programacionConObjetos2
+          - programacionVideojuegos2
       - slug: computacionGrafica
         correlativas:
           - disenoAnimacion3d
@@ -134,7 +136,7 @@ cuatrimestres:
           - tecnologiasInteractivas
       - slug: entornosVirtuales
         correlativas:
-          - programacionVideojuegos2
+          - programacionVideojuegos3
       - slug: proyectoFinalVideojuegos
         correlativas:
           - programacionVideojuegos3
