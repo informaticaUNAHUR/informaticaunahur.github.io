@@ -23,5 +23,5 @@ categories: Materias
   * Leyes de Inferencia. 
   * Teoría básica de conjuntos. 
   * Problemas de Conteo.
-  *  Números enteros: 
+  * Números enteros.
   * Teoría de número.
