@@ -70,7 +70,7 @@ cuatrimestres:
           - programacionEstructurada
       - slug: basesDatos
         correlativas:
-          - programacionEstructurada
+          - introduccionLogicaProblemasComputacionales
       - slug: matematicaParaInformatica3
         correlativas:
           - matematicaParaInformatica2
@@ -108,7 +108,7 @@ cuatrimestres:
           - sistemasOrganizaciones
       - slug: algebraLineal
         correlativas:
-          - lenguajesInformaticos1
+          - matematicaParaInformatica2
       - slug: ejercicioProfesionalTecnologia
         correlativas:
           - tecnologiaSociedad

@@ -225,7 +225,7 @@ layout: default
                       </td>
                       {% if page.vigente or page.proxima -%}
                         <td>
-                          {{ nombre_anterior | default: "Igual" }}
+                          {{ nombre_anterior | default: "-" }}
                         </td>
                       {%- endif %}
                     </tr>

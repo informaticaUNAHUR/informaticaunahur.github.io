@@ -36,21 +36,20 @@ cuatrimestres:
         correlativas: "-"
       - slug: culturaAlfabetizacionDigital
         correlativas: "-"
-      - slug: algebraLineal
-        correlativas:
-          - matematicaParaInformatica1
   - nombre: Segundo Cuatrimestre
     horas: ""
     materias:
+      - slug: algebraLineal
+        correlativas:
+          - matematicaParaInformatica1
       - slug: calculo
         correlativas:
           - matematicaParaInformatica1
       - slug: tallerProgramacionI
         correlativas:
-          - calculo
+          - introduccionLogicaProblemasComputacionales
       - slug: tecnologiaSociedad
-        correlativas:
-          - algebraLineal
+        correlativas: "-"
   - nombre: Tercer Cuatrimestre
     horas: ""
     materias:
@@ -81,7 +80,7 @@ cuatrimestres:
           - fundamentosCienciasDatos
       - slug: tallerProgramacionIII
         correlativas:
-          - tallerProgramacionIII
+          - tallerProgramacionII
       - slug: ingles
         correlativas: "-"
   - nombre: Quinto Cuatrimestre
